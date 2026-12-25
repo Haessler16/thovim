@@ -3,7 +3,12 @@ import { IconButton, useColorMode, useColorModeValue } from '@chakra-ui/react';
 import { SunIcon, MoonIcon } from '@chakra-ui/icons';
 import React from 'react';
 
-export const ThemeToggleButton = () => {
+export const ThemeToggleButton = ({
+  label = 'Toggle Theme',
+}: {
+  /** Accessible name. The experience layer passes a localized one. */
+  label?: string;
+} = {}) => {
   const { toggleColorMode } = useColorMode();
   return (
     <AnimatePresence mode="wait" initial={false}>
@@ -16,8 +21,16 @@ export const ThemeToggleButton = () => {
         transition={{ duration: 0.2 }}
       >
         <IconButton
-          aria-label="Toggle Theme"
-          colorScheme={useColorModeValue('purple', 'orange')}
+          aria-label={label}
+          colorScheme="blue"
+          variant="outline"
+          borderColor="osBorder"
+          color="osText"
+          _hover={{ borderColor: 'osAccent', color: 'osAccent' }}
+          _focusVisible={{
+            boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)',
+            outline: 'none',
+          }}
           icon={useColorModeValue(<MoonIcon />, <SunIcon />)}
           onClick={toggleColorMode}
         ></IconButton>

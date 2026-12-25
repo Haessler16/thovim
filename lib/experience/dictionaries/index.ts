@@ -1,22 +1,26 @@
 import { useRouter } from 'next/router';
 
 import { en, type ExperienceDictionary } from './en';
+import { es } from './es';
 import { pt } from './pt';
 import type { Locale } from '../../i18n';
 
 /**
- * HAESSLER OS namespace.
+ * HAESSLER WORLD namespace.
  *
- * The new experience ships in EN + PT only. The legacy dictionary keeps
- * EN + ES + PT untouched, so Spanish visitors still get the classic portfolio
- * under /es/... — the experience simply falls back to English for any locale
- * that does not have a translation yet (no scattered locale conditionals).
+ * The experience ships in EN + ES + PT, the same three locales as the legacy
+ * site. Every visible string comes from here; unknown locales still fall back
+ * to English rather than rendering a blank page.
  */
 export type { ExperienceDictionary } from './en';
 
-export const experienceLocales: Locale[] = ['en', 'pt'];
+export const experienceLocales: Locale[] = ['en', 'es', 'pt'];
 
-const dictionaries: Partial<Record<Locale, ExperienceDictionary>> = { en, pt };
+const dictionaries: Partial<Record<Locale, ExperienceDictionary>> = {
+  en,
+  es,
+  pt,
+};
 
 export const getExperienceDictionary = (
   locale?: string | null

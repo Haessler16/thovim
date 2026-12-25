@@ -8,8 +8,10 @@ import { metrics } from '../../lib/experience/metrics';
 import { recruiter } from '../../lib/experience/content';
 
 /**
- * The four numbers a recruiter should take away. Each one links to the case
- * file it comes from, so the claim is always one click away from its evidence.
+ * The evidence-backed numbers a recruiter should take away. Each one links to
+ * the case file it comes from, so the claim is always one click away from its
+ * evidence. Only verified (`repository`) metrics are featured; `brief` figures
+ * stay out of this strip until confirmed.
  */
 export const RecruiterMetrics = () => {
   const t = useExperienceTranslation();

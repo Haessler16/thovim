@@ -8,7 +8,7 @@ import { disposeObjectTree, type SceneContext } from './SceneContainer';
  *
  * Six discoverable areas standing in the space around the workstation, each a
  * low-poly object with its semantic accent (§14): MOBILE electric blue,
- * WEB3 violet, BACKEND/ARCHITECTURE cyan, AI magenta, HUMAN warm amber.
+ * WEB3 teal, BACKEND/ARCHITECTURE blue, AI mint, HUMAN warm coral.
  *
  * The layer owns picking, hover reaction and click dispatch ONLY. Everything
  * those objects mean — names, metrics, copy, links — comes from
@@ -20,13 +20,13 @@ import { disposeObjectTree, type SceneContext } from './SceneContainer';
 
 /** Semantic accent hex per world area (mirrors `lib/theme.ts` tokens). */
 const ACCENT_HEX: Record<WorldAreaId, number> = {
-  mobile: 0x3d8bff,
-  web3: 0x8b5cf6,
-  backend: 0x00e5ff,
-  architecture: 0x00e5ff,
-  ai: 0xe14fd1,
-  human: 0xf5a97f,
-  nexxo: 0x3d8bff,
+  mobile: 0x2378ff,
+  web3: 0x0f9f83,
+  backend: 0x2378ff,
+  architecture: 0x2378ff,
+  ai: 0x0f9f83,
+  human: 0xae4826,
+  nexxo: 0x2378ff,
 };
 
 /**
@@ -63,7 +63,7 @@ function buildAreaObject(
       const body = new THREE.Mesh(
         new THREE.BoxGeometry(0.26, 0.5, 0.03),
         new THREE.MeshStandardMaterial({
-          color: 0x111a22,
+          color: 0xf8fdff,
           metalness: 0.5,
           roughness: 0.4,
         })
@@ -81,7 +81,7 @@ function buildAreaObject(
       // Network chain: three blocks joined by links.
       const blockGeo = new THREE.BoxGeometry(0.14, 0.14, 0.14);
       const blockMaterial = new THREE.MeshStandardMaterial({
-        color: 0x111a22,
+        color: 0xf8fdff,
         emissive: accent,
         emissiveIntensity: 0.5,
         metalness: 0.4,
@@ -99,7 +99,7 @@ function buildAreaObject(
       // Server: two stacked rack units with a status strip.
       const unitGeo = new THREE.BoxGeometry(0.34, 0.12, 0.24);
       const unitMaterial = new THREE.MeshStandardMaterial({
-        color: 0x111a22,
+        color: 0xf8fdff,
         metalness: 0.45,
         roughness: 0.45,
       });
@@ -119,7 +119,7 @@ function buildAreaObject(
       // Node graph: central hub with three satellites and link lines.
       const hubGeo = new THREE.SphereGeometry(0.07, 16, 16);
       const hubMaterial = new THREE.MeshStandardMaterial({
-        color: 0x111a22,
+        color: 0xf8fdff,
         emissive: accent,
         emissiveIntensity: 0.65,
         roughness: 0.35,
@@ -157,7 +157,7 @@ function buildAreaObject(
       const shell = new THREE.Mesh(
         new THREE.IcosahedronGeometry(0.16, 0),
         new THREE.MeshStandardMaterial({
-          color: 0x111a22,
+          color: 0xf8fdff,
           emissive: accent,
           emissiveIntensity: 0.4,
           metalness: 0.5,
@@ -176,11 +176,11 @@ function buildAreaObject(
       // Sketchbook: warm open book with a pencil line.
       const cover = new THREE.Mesh(
         new THREE.BoxGeometry(0.3, 0.035, 0.22),
-        new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: 0.8 })
+        new THREE.MeshStandardMaterial({ color: 0xae4826, roughness: 0.8 })
       );
       const page = new THREE.Mesh(
         new THREE.PlaneGeometry(0.26, 0.18),
-        new THREE.MeshBasicMaterial({ color: 0xf5e9d6 })
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
       );
       page.rotation.x = -Math.PI / 2;
       page.position.y = 0.02;
@@ -194,7 +194,7 @@ function buildAreaObject(
       const body = new THREE.Mesh(
         new THREE.BoxGeometry(0.28, 0.54, 0.03),
         new THREE.MeshStandardMaterial({
-          color: 0x111a22,
+          color: 0xf8fdff,
           metalness: 0.55,
           roughness: 0.35,
         })
@@ -204,14 +204,14 @@ function buildAreaObject(
         new THREE.MeshBasicMaterial({ color: accent })
       );
       screen.position.z = 0.017;
-      const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+      const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x2378ff });
       const nodeGeometry = new THREE.SphereGeometry(0.028, 12, 12);
       const nodeA = new THREE.Mesh(nodeGeometry, nodeMaterial);
       nodeA.position.set(0.24, 0.18, 0);
       const nodeB = new THREE.Mesh(nodeGeometry, nodeMaterial);
       nodeB.position.set(-0.24, -0.2, 0);
       const linkMaterial = new THREE.LineBasicMaterial({
-        color: 0x00e5ff,
+        color: 0x2378ff,
         transparent: true,
         opacity: 0.5,
       });

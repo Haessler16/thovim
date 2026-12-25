@@ -1,4 +1,4 @@
-import { Box, Flex, Heading, Link, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Heading, Link, Text } from '@chakra-ui/react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -16,6 +16,10 @@ import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 /**
  * CONTACT.
  *
+ * The statement lives in a gradient CTA panel (the reference's closing block).
+ * The gradient stays on the blue → teal side of the palette so white text
+ * keeps AA contrast across the whole panel — mint never gets under a paragraph.
+ *
  * The CV and WhatsApp buttons only render when `profile.links` actually holds a
  * URL — both are `null` today, so the section never offers a dead link. Adding
  * the real values in `lib/experience/content.ts` is all it takes for them to
@@ -31,26 +35,133 @@ export const Contact = () => {
       index={sectionIndex('contact')}
       title={t.nav.contact}
       lead={t.sections.contact.lead}
+      tone="mint"
     >
       <Reveal>
-        <Heading
-          as="h3"
-          fontFamily="heading"
-          fontSize={{ base: '3xl', md: '5xl' }}
-          lineHeight="1.05"
-          letterSpacing="-0.02em"
-          color="osText"
+        <Box
+          position="relative"
+          overflow="hidden"
+          borderRadius={{ base: '24px', md: '31px' }}
+          px={{ base: 6, md: 14 }}
+          py={{ base: 9, md: 14 }}
+          bgGradient="linear(120deg, #1763D6 0%, #1457C9 55%, #0F7E8C 100%)"
+          boxShadow="0 25px 70px rgba(35, 120, 255, 0.24)"
+          color="#FFFFFF"
         >
-          {t.sections.contact.statement}
-        </Heading>
+          {/** Concentric outlines: the reference's decorative rings. */}
+          <Box
+            aria-hidden="true"
+            position="absolute"
+            width="320px"
+            height="320px"
+            right="8%"
+            top="-210px"
+            borderRadius="full"
+            border="1px solid"
+            borderColor="rgba(255, 255, 255, 0.17)"
+            boxShadow="0 0 0 22px rgba(255, 255, 255, 0.035), 0 0 0 48px rgba(255, 255, 255, 0.03)"
+            pointerEvents="none"
+          />
+          <Box
+            aria-hidden="true"
+            position="absolute"
+            width="220px"
+            height="220px"
+            right="-50px"
+            bottom="-180px"
+            borderRadius="full"
+            border="1px solid"
+            borderColor="rgba(255, 255, 255, 0.17)"
+            boxShadow="0 0 0 20px rgba(255, 255, 255, 0.03)"
+            pointerEvents="none"
+          />
+          <Box
+            aria-hidden="true"
+            position="absolute"
+            width="260px"
+            height="260px"
+            left="-90px"
+            bottom="-140px"
+            borderRadius="full"
+            bg="radial-gradient(circle, rgba(82, 230, 189, 0.45), transparent 70%)"
+            pointerEvents="none"
+          />
+
+          <Flex
+            position="relative"
+            direction={{ base: 'column', md: 'row' }}
+            alignItems={{ md: 'center' }}
+            justifyContent="space-between"
+            gap={{ base: 7, md: 10 }}
+          >
+            <Box minW={0} maxW="650px">
+              <Flex alignItems="center" gap={2.5}>
+                <Box
+                  aria-hidden="true"
+                  width="20px"
+                  height="2px"
+                  borderRadius="full"
+                  bg="rgba(255, 255, 255, 0.75)"
+                />
+                <Text
+                  fontFamily="mono"
+                  fontSize="10px"
+                  fontWeight="bold"
+                  letterSpacing="0.18em"
+                  textTransform="uppercase"
+                  color="rgba(255, 255, 255, 0.82)"
+                >
+                  {t.nav.contact}
+                </Text>
+              </Flex>
+
+              <Heading
+                as="h3"
+                mt={4}
+                fontFamily="heading"
+                fontSize={{ base: '2.25rem', md: '3.25rem' }}
+                lineHeight="1.05"
+                letterSpacing="-0.03em"
+                color="#FFFFFF"
+              >
+                {t.sections.contact.statement}
+              </Heading>
+
+              <Text mt={4} maxW="510px" fontSize="13px" lineHeight="1.8">
+                {t.sections.contact.lead}
+              </Text>
+
+              <Button
+                as="a"
+                href={`mailto:${profile.links.email}`}
+                mt={7}
+                bg="#FFFFFF"
+                color="#1457C9"
+                borderRadius="14px"
+                fontFamily="mono"
+                fontSize="xs"
+                fontWeight="bold"
+                letterSpacing="0.16em"
+                textTransform="uppercase"
+                px={6}
+                boxShadow="0 12px 28px rgba(8, 30, 70, 0.24)"
+                transition="transform 200ms ease, box-shadow 200ms ease"
+                _hover={{ transform: 'translateY(-3px)' }}
+                _focusVisible={{
+                  outline: '3px solid',
+                  outlineColor: '#FFFFFF',
+                  outlineOffset: '4px',
+                }}
+              >
+                {t.common.email} ↗
+              </Button>
+            </Box>
+          </Flex>
+        </Box>
       </Reveal>
 
       <Reveal delay={0.05}>
         <Flex mt={8} gap={3} flexWrap="wrap" alignItems="center">
-          <MagneticButton external href={`mailto:${profile.links.email}`}>
-            {t.common.email}
-          </MagneticButton>
-
           <MagneticButton external href={profile.links.linkedin} variant="outline">
             {t.common.linkedin}
           </MagneticButton>

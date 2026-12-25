@@ -80,22 +80,41 @@ export const MagneticButton = ({
           onClick={onClick}
           size={size}
           variant={isSolid ? 'solid' : variant}
-          bg={isSolid ? 'osAccent' : undefined}
-          color={isSolid ? 'osBg' : 'osText'}
+          bg={isSolid ? 'osAccentSoft' : undefined}
+          color={isSolid ? 'osOnAccent' : 'osText'}
           borderColor="osBorder"
+          /** Soft-square, matching the reference button geometry. */
+          borderRadius="14px"
           fontFamily="mono"
           fontSize="xs"
           letterSpacing="0.16em"
           textTransform="uppercase"
           px={5}
+          boxShadow={
+            isSolid ? '0 12px 28px rgba(23, 99, 214, 0.24)' : undefined
+          }
+          transition="background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 220ms ease, box-shadow 220ms ease"
           _hover={
             isSolid
-              ? { bg: 'osAccentSoft' }
-              : { borderColor: 'osAccent', color: 'osAccent' }
+              ? {
+                  bg: 'osLime',
+                  color: 'osText',
+                  transform: 'translateY(-3px)',
+                  boxShadow: '0 18px 36px rgba(23, 99, 214, 0.3)',
+                }
+              : {
+                  borderColor: 'osAccent',
+                  color: 'osAccent',
+                  bg: 'osAccentTint',
+                  transform: 'translateY(-3px)',
+                }
           }
+          _active={{ transform: 'translateY(0)' }}
           _focusVisible={{
-            boxShadow: '0 0 0 3px rgba(0, 229, 255, 0.45)',
-            outline: 'none',
+            outline: '3px solid',
+            outlineColor: 'osAccent',
+            outlineOffset: '4px',
+            boxShadow: 'none',
           }}
           {...ariaProps}
         >

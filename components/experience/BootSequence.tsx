@@ -126,7 +126,7 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
           letterSpacing="0.18em"
           color="osTextMuted"
           _hover={{ color: 'osAccent' }}
-          _focusVisible={{ boxShadow: '0 0 0 3px rgba(0, 229, 255, 0.45)' }}
+          _focusVisible={{ boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)' }}
           onClick={onComplete}
         >
           {t.boot.skip} [ESC]

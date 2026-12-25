@@ -1,5 +1,4 @@
 import { Box, Container, Flex, Link, Text } from '@chakra-ui/react';
-import { Global } from '@emotion/react';
 import Head from 'next/head';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
@@ -23,9 +22,9 @@ interface RecruiterLayoutProps {
  * Deliberately has no navbar, no 3D and no scroll-driven animation: a recruiter
  * arrives from a QR/NFC card and should reach proof and contact within seconds.
  *
- * The body background is forced while this layout is mounted (Emotion `Global`
- * is applied and removed with the component), so the legacy light theme never
- * leaks through behind the dark surface.
+ * The body surface comes from the same semantic theme tokens as the
+ * experience, so light and dark mode stay consistent without a local
+ * JavaScript override.
  */
 export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
   const t = useExperienceTranslation();
@@ -34,24 +33,15 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
 
   return (
     <>
-      <Global
-        styles={{
-          'body': { backgroundColor: '#05070A', color: '#E8F1F5' },
-        }}
-      />
-
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Haessler León — Full Stack &amp; Mobile Engineer</title>
-        <meta
-          name="description"
-          content="Haessler León — Full Stack & Mobile Engineer with 9+ years building production web, mobile and backend systems. Curitiba, Brazil."
-        />
+        <title>{t.meta.title}</title>
+        <meta name="description" content={t.meta.recruiterDescription} />
         <link rel="icon" href="/h_blue_light.jfif" />
-        <meta property="og:title" content="Haessler León — Full Stack & Mobile Engineer" />
+        <meta property="og:title" content={t.meta.title} />
         <meta
           property="og:description"
-          content="9+ years building production web, mobile and backend systems."
+          content={t.meta.recruiterDescription}
         />
         <meta property="og:type" content="profile" />
         {/* Same approach as the legacy shell: keep <html lang> in sync with
@@ -63,7 +53,7 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
         />
       </Head>
 
-      <Box bg="osBg" color="osText" minH="100vh">
+      <Box bg="osBg" color="osText" minH="100vh" overflowX="hidden">
         <Box
           as="a"
           href="#recruiter-content"
@@ -80,7 +70,12 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
           borderRadius="md"
           fontFamily="mono"
           fontSize="xs"
-          _focus={{ left: 4 }}
+          _focus={{
+            left: 4,
+            outline: '2px solid',
+            outlineColor: 'osAccent',
+            outlineOffset: '2px',
+          }}
         >
           {t.shell.skipToContent}
         </Box>
@@ -138,6 +133,7 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
                 locales={experienceLocales}
                 size="xs"
                 variant="outline"
+                ariaLabel={t.shell.language}
               />
 
               <Link

@@ -1,4 +1,4 @@
-import { Box, SimpleGrid, Text } from '@chakra-ui/react';
+import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
 
 import { ExperienceSection, ReadoutRow } from './ExperienceSection';
 import { Glow } from '../ui/Glow';
@@ -30,15 +30,30 @@ export const TechnologyLab = () => {
 
           return (
             <Reveal key={tool.id} delay={position * 0.04}>
-              <Glow bg="osSurface" borderRadius="md" p={5} height="100%">
-                <Text
-                  fontFamily="mono"
-                  fontSize="sm"
-                  letterSpacing="0.14em"
-                  color="osText"
-                >
-                  {tool.name}
-                </Text>
+              <Glow
+                className="os-hover-lift"
+                bg="osSurface"
+                borderRadius="lg"
+                p={5}
+                height="100%"
+              >
+                <Flex alignItems="center" gap={3}>
+                  <Box
+                    aria-hidden="true"
+                    boxSize="8px"
+                    borderRadius="sm"
+                    bg={position % 2 === 0 ? 'osAccent' : 'osMint'}
+                    flexShrink={0}
+                  />
+                  <Text
+                    fontFamily="mono"
+                    fontSize="sm"
+                    letterSpacing="0.14em"
+                    color="osText"
+                  >
+                    {tool.name}
+                  </Text>
+                </Flex>
 
                 <Box mt={3}>
                   <ReadoutRow label={labels.where}>{copy.where}</ReadoutRow>

@@ -27,7 +27,7 @@ export const Logo = () => {
         <Text
           ml={3}
           fontFamily="M PLUS Rounded 1c"
-          color={useColorModeValue('gray.80', 'whiteAlpha.90')}
+          color={useColorModeValue('gray.800', 'whiteAlpha.900')}
         >
           Haessler León
         </Text>

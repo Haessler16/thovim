@@ -25,9 +25,9 @@ export function createParticles(
   ctx: SceneContext,
   {
     count = ctx.isMobile ? 60 : 180,
-    color = 0x00e5ff,
-    size = 0.05,
-    opacity = 0.45,
+    color = 0x2378ff,
+    size = 0.045,
+    opacity = 0.32,
     bounds = { x: 5, y: 5, z: 4 },
   }: ParticlesOptions = {}
 ): ParticleField {
@@ -54,7 +54,9 @@ export function createParticles(
     transparent: true,
     opacity,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    // Normal blending keeps the dust visible on the pale lab background;
+    // additive light would vanish against white.
+    blending: THREE.NormalBlending,
   });
 
   const points = new THREE.Points(geometry, material);

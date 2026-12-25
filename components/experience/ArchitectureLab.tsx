@@ -54,9 +54,9 @@ export const ArchitectureLab = () => {
                     <Box
                       boxSize="7px"
                       borderRadius="full"
-                      bg={isActive ? 'osAccent' : 'osBorder'}
+                      bg={isActive ? 'osMint' : 'osBorder'}
                       boxShadow={
-                        isActive ? '0 0 0 3px rgba(0, 229, 255, 0.12)' : undefined
+                        isActive ? '0 0 0 4px rgba(82, 230, 189, 0.24)' : undefined
                       }
                       mt="10px"
                     />
@@ -75,9 +75,9 @@ export const ArchitectureLab = () => {
                       display="block"
                       textAlign="left"
                       whiteSpace="normal"
-                      _hover={{ bg: 'osElevated' }}
+                      _hover={{ bg: 'osAccentTint' }}
                       _focusVisible={{
-                        boxShadow: '0 0 0 3px rgba(0, 229, 255, 0.45)',
+                        boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)',
                         outline: 'none',
                       }}
                       onClick={() => setActiveLayerId(layer.id)}
@@ -110,7 +110,7 @@ export const ArchitectureLab = () => {
         </Box>
 
         <Box flex="1 1 0" minW={0}>
-          <Glow active bg="osSurface" borderRadius="md" p={{ base: 5, md: 7 }}>
+          <Glow active bg="osSurface" borderRadius="lg" p={{ base: 5, md: 7 }}>
             <Text
               fontFamily="mono"
               fontSize="xs"

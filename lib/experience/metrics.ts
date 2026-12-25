@@ -12,6 +12,10 @@ import type { CaseId } from './cases';
  *    not yet visible anywhere in the repo. Confirm it against the CV before
  *    going live.
  *
+ * Public surfaces (home, /recrutatech, case cards) read the helpers below,
+ * which only return `repository` metrics. A `brief` metric stays in this file
+ * for traceability but is never published as a confirmed result.
+ *
  * Never add a metric here without a source.
  */
 export const metricIds = [
@@ -61,7 +65,6 @@ export const metrics: Record<MetricId, MetricDefinition> = {
     value: '40%',
     source: 'brief',
     caseId: 'busi',
-    featured: true,
   },
   featureDelivery: {
     id: 'featureDelivery',
@@ -74,7 +77,6 @@ export const metrics: Record<MetricId, MetricDefinition> = {
     value: '40%',
     source: 'brief',
     caseId: 'zumetrics',
-    featured: true,
   },
   testCoverage: {
     id: 'testCoverage',
@@ -87,7 +89,6 @@ export const metrics: Record<MetricId, MetricDefinition> = {
     value: '99.8%',
     source: 'brief',
     caseId: 'decentralfi',
-    featured: true,
   },
   productionBugs: {
     id: 'productionBugs',
@@ -99,10 +100,25 @@ export const metrics: Record<MetricId, MetricDefinition> = {
 
 export const metricList: MetricDefinition[] = metricIds.map((id) => metrics[id]);
 
-/** The four numbers used on /recrutatech. */
-export const featuredMetricIds: MetricId[] = metricList
-  .filter((metric) => metric.featured)
+/** A number is publishable only when the repo itself documents it. */
+export const isVerifiedMetric = (metric: MetricDefinition): boolean =>
+  metric.source === 'repository';
+
+/** The only list public components should render. */
+export const verifiedMetricList: MetricDefinition[] =
+  metricList.filter(isVerifiedMetric);
+
+/**
+ * Headline numbers for /recrutatech and the quick view.
+ *
+ * Only verified, case-backed outcomes qualify. `years` is verified too, but it
+ * already leads the recruiter hero (`9+ years`), so it is not repeated in the
+ * proof strip. Any `brief` figure is excluded even if someone flags it later.
+ */
+export const featuredMetricIds: MetricId[] = verifiedMetricList
+  .filter((metric) => metric.featured && metric.caseId)
   .map((metric) => metric.id);
 
+/** Verified metrics attached to one case; empty when nothing is confirmed. */
 export const metricsForCase = (caseId: CaseId): MetricDefinition[] =>
-  metricList.filter((metric) => metric.caseId === caseId);
+  verifiedMetricList.filter((metric) => metric.caseId === caseId);

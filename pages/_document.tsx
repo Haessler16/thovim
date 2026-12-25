@@ -9,8 +9,12 @@ class MyDocument extends Document {
   }
 
   render() {
+    /** Next exposes the active locale to `_document`; fall back to English. */
+    const locale =
+      (this.props as unknown as { locale?: string }).locale ?? 'en';
+
     return (
-      <Html lang="en" suppressHydrationWarning>
+      <Html lang={locale} suppressHydrationWarning>
         <Head />
         <body>
           <ColorModeScript initialColorMode={theme.config.initialColorMode} />

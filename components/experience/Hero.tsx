@@ -35,7 +35,11 @@ import {
   type WorldAreaId,
 } from '../../lib/experience/content';
 import { experienceCases } from '../../lib/experience/cases';
-import { metrics, metricsForCase } from '../../lib/experience/metrics';
+import {
+  isVerifiedMetric,
+  metrics,
+  metricsForCase,
+} from '../../lib/experience/metrics';
 import { nexxoProductUrl } from '../../lib/experience/nexxo';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 
@@ -51,6 +55,26 @@ const WorkstationScene = dynamic(
 const worldAreaMap = Object.fromEntries(
   worldAreas.map((area) => [area.id, area])
 ) as Record<WorldAreaId, WorldArea>;
+
+/**
+ * Corner anchors for the four floating notes around the stage. Decorative,
+ * pointer-transparent and large-screen only, so they never sit on top of the
+ * interactive world or of the readout underneath it.
+ */
+const floatPositions = [
+  { top: '-18px', left: '-52px', right: undefined },
+  { top: '-18px', left: undefined, right: '-52px' },
+  { top: '56%', left: '-52px', right: undefined },
+  { top: '56%', left: undefined, right: '-52px' },
+];
+
+/** One tint per note, so the four read as different objects, not a list. */
+const floatTints = [
+  { bg: '#E3EFFF', color: 'osAccent' },
+  { bg: 'osMintTint', color: 'osMint' },
+  { bg: 'osAccentTint', color: 'osAccent' },
+  { bg: 'rgba(199, 255, 74, 0.35)', color: 'osLimeDeep' },
+];
 
 /**
  * Proof panel for one world area (§8): object → camera dolly → information →
@@ -80,7 +104,7 @@ const AreaProofPanel = ({
       onClose={onClose}
       size={{ base: 'full', md: 'md' }}
     >
-      <DrawerOverlay bg="rgba(5, 7, 10, 0.7)" backdropFilter="blur(4px)" />
+      <DrawerOverlay bg="rgba(16, 45, 72, 0.45)" backdropFilter="blur(6px)" />
       <DrawerContent
         bg="osSurface"
         borderColor="osBorder"
@@ -432,24 +456,52 @@ export const Hero = () => {
   };
 
   const hovered = hoveredArea ? worldAreaMap[hoveredArea] : null;
-  const hoveredMetric =
+  const hoveredMetricRaw =
     hovered?.headlineMetricId != null ? metrics[hovered.headlineMetricId] : null;
+  /** Hover chip only carries a number the repo already documents. */
+  const hoveredMetric =
+    hoveredMetricRaw && isVerifiedMetric(hoveredMetricRaw)
+      ? hoveredMetricRaw
+      : null;
 
   return (
     <Box
       as="section"
       position="relative"
       overflow="hidden"
+      bg="osBg"
       borderBottomWidth="1px"
       borderColor="osBorder"
       className="os-scanlines"
     >
+      {/* Sky & Mint light: two soft radial glows behind the composition. */}
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        top="-180px"
+        left="-12%"
+        boxSize={{ base: '360px', md: '560px' }}
+        borderRadius="full"
+        bg="radial-gradient(circle, rgba(82, 230, 189, 0.38), rgba(82, 230, 189, 0) 68%)"
+        pointerEvents="none"
+      />
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        top="-120px"
+        right="-10%"
+        boxSize={{ base: '320px', md: '520px' }}
+        borderRadius="full"
+        bg="radial-gradient(circle, rgba(35, 120, 255, 0.26), rgba(35, 120, 255, 0) 70%)"
+        pointerEvents="none"
+      />
+
       <Box
         aria-hidden="true"
         position="absolute"
         inset={0}
-        className="os-grid-bg"
-        opacity={0.5}
+        className="os-hero-dots"
+        opacity={0.7}
       />
 
       {/* Fades the grid into the page background so it never competes. */}
@@ -457,7 +509,7 @@ export const Hero = () => {
         aria-hidden="true"
         position="absolute"
         inset={0}
-        bgGradient="linear(to bottom, transparent, transparent 45%, osBg)"
+        bgGradient="linear(to bottom, transparent 35%, osBg)"
       />
 
       <Container
@@ -473,14 +525,28 @@ export const Hero = () => {
           alignItems={{ lg: 'center' }}
           minH={{ lg: 'calc(100vh - 220px)' }}
         >
-          <Box flex="1 1 0" minW={0}>
+          <Box flex="1 1 0" minW={0} position="relative" zIndex={2}>
             <Reveal>
-              <Flex alignItems="center" gap={3}>
+              {/** Eyebrow pill: glass surface, live dot, tracked label. */}
+              <Flex
+                as="span"
+                w="fit-content"
+                alignItems="center"
+                gap={2.5}
+                px={3}
+                py={2}
+                borderWidth="1px"
+                borderColor="rgba(35, 120, 255, 0.18)"
+                borderRadius="full"
+                bg="osSurface"
+                boxShadow="0 8px 24px rgba(35, 120, 255, 0.08)"
+              >
                 <Led />
                 <Text
                   fontFamily="mono"
-                  fontSize="xs"
-                  letterSpacing="0.22em"
+                  fontSize={{ base: '9px', md: '10px' }}
+                  fontWeight="bold"
+                  letterSpacing="0.16em"
                   textTransform="uppercase"
                   color="osAccent"
                 >
@@ -492,22 +558,36 @@ export const Hero = () => {
             <Reveal delay={0.05}>
               <Heading
                 as="h1"
-                mt={5}
+                mt={6}
                 fontFamily="heading"
-                fontSize={{ base: '4xl', md: '6xl' }}
-                lineHeight="1"
-                letterSpacing="-0.02em"
+                fontSize={{ base: '2.75rem', md: '3.5rem', lg: '4.5rem' }}
+                lineHeight="0.98"
+                letterSpacing="-0.045em"
+                fontWeight="bold"
                 color="osText"
+                maxW="680px"
               >
-                {profile.name}
+                {t.hero.headlineLead}{' '}
+                <Box
+                  as="span"
+                  display="inline-block"
+                  bgGradient="linear(to right, osAccent, #12B9C8, osMint)"
+                  bgClip="text"
+                  color="transparent"
+                >
+                  {t.hero.headlineAccent}
+                </Box>
               </Heading>
             </Reveal>
 
             <Reveal delay={0.1}>
               <Text
                 mt={4}
-                fontSize={{ base: 'lg', md: 'xl' }}
-                color="osTextSecondary"
+                fontFamily="mono"
+                fontSize="xs"
+                letterSpacing="0.18em"
+                textTransform="uppercase"
+                color="osAccent"
               >
                 {t.role.fullstackMobile}
               </Text>
@@ -515,34 +595,39 @@ export const Hero = () => {
 
             <Reveal delay={0.15}>
               <Flex
-                as="ul"
-                direction="column"
-                gap={1}
-                mt={6}
+                mt={3}
+                flexWrap="wrap"
+                alignItems="center"
+                gap={2}
                 fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="0.12em"
+                fontSize="11px"
+                letterSpacing="0.14em"
                 textTransform="uppercase"
                 color="osTextMuted"
-                listStyleType="none"
               >
-                {t.system.tagline.map((line) => (
-                  <Text as="li" key={line}>
-                    <Text as="span" color="osAccent" mr={2}>
-                      ›
-                    </Text>
+                {t.system.tagline.map((line, position) => (
+                  <Flex key={line} alignItems="center" gap={2}>
+                    {position > 0 && (
+                      <Box
+                        aria-hidden="true"
+                        as="span"
+                        boxSize="4px"
+                        borderRadius="full"
+                        bg="osLime"
+                      />
+                    )}
                     {line}
-                  </Text>
+                  </Flex>
                 ))}
               </Flex>
             </Reveal>
 
             <Reveal delay={0.2}>
               <Text
-                mt={7}
-                maxW="52ch"
-                fontSize={{ base: 'md', md: 'lg' }}
-                lineHeight="1.6"
+                mt={6}
+                maxW="480px"
+                fontSize={{ base: '15px', md: '16px' }}
+                lineHeight="1.8"
                 color="osTextSecondary"
               >
                 {t.hero.intro}
@@ -550,7 +635,7 @@ export const Hero = () => {
             </Reveal>
 
             <Reveal delay={0.25}>
-              <Flex mt={9} gap={3} flexWrap="wrap" alignItems="center">
+              <Flex mt={7} gap={3} flexWrap="wrap" alignItems="center">
                 <MagneticButton onClick={handleEnter}>
                   {t.system.enter}
                 </MagneticButton>
@@ -558,6 +643,50 @@ export const Hero = () => {
                 <MagneticButton onClick={openQuickView} variant="outline">
                   {t.shell.quickView}
                 </MagneticButton>
+
+                <MagneticButton href="/works" variant="ghost">
+                  {t.sections.cases.labels.archive} →
+                </MagneticButton>
+              </Flex>
+            </Reveal>
+
+            <Reveal delay={0.3}>
+              {/** Avatar stack + one line of positioning. Decorative mark row. */}
+              <Flex mt={8} alignItems="center" gap={3.5}>
+                <Flex aria-hidden="true" pl={1} flexShrink={0}>
+                  {[
+                    { glyph: 'H', bg: 'linear-gradient(135deg, #2378FF, #1763D6)', color: '#FFFFFF' },
+                    { glyph: '{ }', bg: 'linear-gradient(135deg, #52E6BD, #2378FF)', color: '#FFFFFF' },
+                    { glyph: '✳', bg: 'linear-gradient(135deg, #C7FF4A, #52E6BD)', color: '#102D48' },
+                  ].map((avatar) => (
+                    <Box
+                      key={avatar.glyph}
+                      as="span"
+                      display="grid"
+                      placeItems="center"
+                      boxSize="27px"
+                      borderRadius="full"
+                      bg={avatar.bg}
+                      color={avatar.color}
+                      border="2px solid"
+                      borderColor="osBg"
+                      ml="-5px"
+                      fontSize="11px"
+                      fontWeight="bold"
+                      whiteSpace="nowrap"
+                    >
+                      {avatar.glyph}
+                    </Box>
+                  ))}
+                </Flex>
+
+                <Text fontSize="11px" lineHeight="1.7" color="osTextMuted">
+                  <Text as="span" fontWeight="bold" color="osText">
+                    {t.hero.proofStrong}
+                  </Text>
+                  <br />
+                  {t.hero.proofNote}
+                </Text>
               </Flex>
             </Reveal>
           </Box>
@@ -565,17 +694,185 @@ export const Hero = () => {
           <Box flex="1 1 0" minW={0} w="100%">
             <Reveal delay={0.15}>
               {/**
-               * The scene slot is a real fallback design, not a placeholder:
-               * the terminal readout is the base layer (visible without
-               * WebGL, before the model loads, for reduced motion and for
-               * every crawler) and the 3D world fades in over it only once
-               * it is actually ready.
+               * Stage: glow, two orbit rings, sparks and the floating notes
+               * from the reference, all decorative and all behind the world
+               * (z-index), so they never cover the readout or swallow a click.
                */}
+              <Box position="relative">
+                <Box
+                  aria-hidden="true"
+                  position="absolute"
+                  left="50%"
+                  top={{ base: '130px', sm: '170px', md: '210px' }}
+                  transform="translate(-50%, -50%)"
+                  w={{ base: '320px', md: '420px' }}
+                  h={{ base: '320px', md: '420px' }}
+                  borderRadius="full"
+                  bg="radial-gradient(circle, rgba(82, 230, 189, 0.32), rgba(35, 120, 255, 0.14) 46%, transparent 70%)"
+                  filter="blur(10px)"
+                  pointerEvents="none"
+                  zIndex={0}
+                />
+
+                <Box
+                  aria-hidden="true"
+                  position="absolute"
+                  left={{ base: '50%', md: '54%' }}
+                  top={{ base: '130px', sm: '170px', md: '210px' }}
+                  transform="translate(-50%, -50%) rotate(-24deg)"
+                  w={{ base: '140%', md: '116%' }}
+                  h={{ base: '210px', md: '250px' }}
+                  border="1px solid"
+                  borderColor="rgba(35, 120, 255, 0.28)"
+                  borderRadius="full"
+                  className="os-orbit-a"
+                  pointerEvents="none"
+                  zIndex={0}
+                />
+
+                <Box
+                  aria-hidden="true"
+                  position="absolute"
+                  left={{ base: '50%', md: '54%' }}
+                  top={{ base: '130px', sm: '170px', md: '210px' }}
+                  transform="translate(-50%, -50%) rotate(54deg)"
+                  w={{ base: '130%', md: '106%' }}
+                  h={{ base: '320px', md: '400px' }}
+                  border="1px solid"
+                  borderColor="rgba(82, 230, 189, 0.45)"
+                  borderRadius="full"
+                  className="os-orbit-b"
+                  pointerEvents="none"
+                  zIndex={0}
+                />
+
+                {/** Four twinkling sparks. Pure decoration, so they are
+                    hidden from assistive tech and never intercept input. */}
+                {[
+                  { glyph: '✦', top: '4%', right: '9%', size: '24px', color: 'osAccent', delay: '0s' },
+                  { glyph: '✳', top: '28%', left: '-4px', size: '20px', color: 'osMint', delay: '-1s' },
+                  { glyph: '✧', top: '57%', right: '-4px', size: '22px', color: 'osCoral', delay: '-2s' },
+                  { glyph: '✳', top: '13%', left: '7%', size: '16px', color: 'osLimeDeep', delay: '-2.6s' },
+                ].map((spark) => (
+                  <Box
+                    key={`${spark.glyph}-${spark.top}`}
+                    aria-hidden="true"
+                    position="absolute"
+                    top={spark.top}
+                    left={spark.left}
+                    right={spark.right}
+                    fontSize={spark.size}
+                    lineHeight={1}
+                    color={spark.color}
+                    className="os-spark"
+                    pointerEvents="none"
+                    zIndex={3}
+                    style={{ animationDelay: spark.delay }}
+                  >
+                    {spark.glyph}
+                  </Box>
+                ))}
+
+                {/**
+                 * The scene slot pairs the 3D world with a real fallback: the
+                 * terminal stays in normal flow below it, so the hero remains
+                 * readable without WebGL, before the model loads, under reduced
+                 * motion and for crawlers.
+                 */}
               <Box
                 data-scene-slot="workstation"
                 position="relative"
                 overflow="hidden"
+                role="group"
+                aria-label={t.hero.readoutTitle}
+                zIndex={1}
               >
+                {sceneStatus !== 'unavailable' && (
+                  <Box
+                    aria-hidden="true"
+                    /**
+                     * The world is a first-class element in normal flow on
+                     * EVERY breakpoint: it renders above the terminal and
+                     * never covers it (the previous desktop overlay sat on
+                     * top of the readout). The terminal below stays as the
+                     * permanent fallback — visible without WebGL, before the
+                     * model loads, under reduced motion and for crawlers.
+                     * Pure CSS, no JS breakpoint, single WebGL context.
+                     */
+                    position="relative"
+                    height={{ base: '260px', sm: '340px', md: '420px' }}
+                    mb={4}
+                    borderRadius="lg"
+                    borderStyle="solid"
+                    borderWidth="1px"
+                    borderColor="osBorder"
+                    bg="linear-gradient(180deg, #EAF9FF 0%, #EDFFF5 100%)"
+                    boxShadow="0 16px 40px rgba(35, 120, 255, 0.10)"
+                    opacity={sceneStatus === 'ready' ? 1 : 0}
+                    transition="opacity 700ms ease"
+                    pointerEvents={sceneStatus === 'ready' ? 'auto' : 'none'}
+                  >
+                    <WorkstationScene
+                      onStatus={handleSceneStatus}
+                      systemName={t.system.name}
+                      systemStatus={t.system.status}
+                      domains={t.system.domains}
+                      onHoverArea={setHoveredArea}
+                      onActivateArea={handleActivateArea}
+                      onReady={handleSceneReady}
+                    />
+
+                    {/**
+                     * Hover chip (§8): appears over the scene while an object
+                     * is hot. Decorative only — screen readers get the same
+                     * facts from the proof panel — so it hides from a11y.
+                     */}
+                    {hovered && sceneStatus === 'ready' && (
+                      <Box
+                        position="absolute"
+                        bottom={{ base: 3, md: 5 }}
+                        left="50%"
+                        transform="translateX(-50%)"
+                        px={4}
+                        py={2}
+                        bg="osSurface"
+                        borderWidth="1px"
+                        borderColor={hovered.accent}
+                        borderRadius="full"
+                        boxShadow="0 10px 26px rgba(35, 120, 255, 0.18)"
+                        pointerEvents="none"
+                        whiteSpace="nowrap"
+                      >
+                        <Text
+                          fontFamily="mono"
+                          fontSize="xs"
+                          letterSpacing="0.18em"
+                          textTransform="uppercase"
+                          color={hovered.accent}
+                        >
+                          {t.world.areaNames[hovered.id]}
+                        </Text>
+                        {hoveredMetric && (
+                          <Text
+                            fontFamily="mono"
+                            fontSize="xs"
+                            letterSpacing="0.1em"
+                            color="osTextSecondary"
+                          >
+                            {hoveredMetric.value}{' '}
+                            {t.metrics[hoveredMetric.id].label}
+                          </Text>
+                        )}
+                      </Box>
+                    )}
+                  </Box>
+                )}
+
+                {/*
+                 * The terminal is the permanent fallback: visible without
+                 * WebGL, before the model loads, under reduced motion and for
+                 * crawlers. The 3D world sits above it once it is ready.
+                 */}
                 <Terminal
                   title={t.hero.readoutTitle}
                   meta={t.hero.readoutMeta}
@@ -614,102 +911,91 @@ export const Hero = () => {
                     {t.sections.system.focus}
                   </ReadoutRow>
                 </Terminal>
+              </Box>
 
-                {sceneStatus !== 'unavailable' && (
+              {/**
+               * The reference's floating notes. lg and up only: below that
+               * there is no room around the world without covering it.
+               */}
+              {t.hero.floatCards.map((card, index) => {
+                const placement = floatPositions[index % floatPositions.length];
+                const tint = floatTints[index % floatTints.length];
+
+                return (
                   <Box
+                    key={card.title}
                     aria-hidden="true"
-                    /**
-                     * The world is a first-class element in normal flow on
-                     * EVERY breakpoint: it renders above the terminal and
-                     * never covers it (the previous desktop overlay sat on
-                     * top of the readout). The terminal below stays as the
-                     * permanent fallback — visible without WebGL, before the
-                     * model loads, under reduced motion and for crawlers.
-                     * Pure CSS, no JS breakpoint, single WebGL context.
-                     */
-                    position="relative"
-                    height={{ base: '260px', sm: '340px', md: '420px' }}
-                    mb={4}
-                    borderRadius="md"
-                    borderStyle="solid"
+                    display={{ base: 'none', lg: 'flex' }}
+                    position="absolute"
+                    top={placement.top}
+                    left={placement.left}
+                    right={placement.right}
+                    alignItems="center"
+                    gap={2.5}
+                    px={3}
+                    py={2.5}
+                    maxW="190px"
+                    bg="osSurface"
+                    backdropFilter="blur(12px)"
                     borderWidth="1px"
                     borderColor="osBorder"
-                    bg="rgba(5, 7, 10, 0.4)"
-                    opacity={sceneStatus === 'ready' ? 1 : 0}
-                    transition="opacity 700ms ease"
-                    pointerEvents={sceneStatus === 'ready' ? 'auto' : 'none'}
+                    borderRadius="18px"
+                    boxShadow="0 18px 45px rgba(35, 120, 255, 0.14)"
+                    className="os-float"
+                    pointerEvents="none"
+                    zIndex={3}
+                    style={{ animationDelay: `${index * -1.25}s` }}
                   >
-                    <WorkstationScene
-                      onStatus={handleSceneStatus}
-                      systemName={t.system.name}
-                      systemStatus={t.system.status}
-                      domains={t.system.domains}
-                      onHoverArea={setHoveredArea}
-                      onActivateArea={handleActivateArea}
-                      onReady={handleSceneReady}
-                    />
-
-                    {/**
-                     * Hover chip (§8): appears over the scene while an object
-                     * is hot. Decorative only — screen readers get the same
-                     * facts from the proof panel — so it hides from a11y.
-                     */}
-                    {hovered && sceneStatus === 'ready' && (
-                      <Box
-                        position="absolute"
-                        bottom={{ base: 3, md: 5 }}
-                        left="50%"
-                        transform="translateX(-50%)"
-                        px={4}
-                        py={2}
-                        bg="rgba(5, 7, 10, 0.88)"
-                        borderWidth="1px"
-                        borderColor={hovered.accent}
-                        borderRadius="sm"
-                        pointerEvents="none"
-                        whiteSpace="nowrap"
-                      >
-                        <Text
-                          fontFamily="mono"
-                          fontSize="xs"
-                          letterSpacing="0.18em"
-                          textTransform="uppercase"
-                          color={hovered.accent}
-                        >
-                          {t.world.areaNames[hovered.id]}
-                        </Text>
-                        {hoveredMetric && (
-                          <Text
-                            fontFamily="mono"
-                            fontSize="xs"
-                            letterSpacing="0.1em"
-                            color="osTextSecondary"
-                          >
-                            {hoveredMetric.value}{' '}
-                            {t.metrics[hoveredMetric.id].label}
-                          </Text>
-                        )}
-                      </Box>
-                    )}
+                    <Box
+                      display="grid"
+                      placeItems="center"
+                      flexShrink={0}
+                      boxSize="34px"
+                      borderRadius="12px"
+                      bg={tint.bg}
+                      color={tint.color}
+                      fontSize="15px"
+                    >
+                      {card.icon}
+                    </Box>
+                    <Box minW={0}>
+                      <Text fontSize="11px" fontWeight="bold" color="osText" noOfLines={1}>
+                        {card.title}
+                      </Text>
+                      <Text fontSize="9px" color="osTextMuted" noOfLines={1}>
+                        {card.note}
+                      </Text>
+                    </Box>
                   </Box>
-                )}
+                );
+              })}
               </Box>
             </Reveal>
-
-            <Reveal delay={0.25}>
-              <Text
-                mt={5}
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="0.2em"
-                textTransform="uppercase"
-                color="osTextMuted"
-                textAlign="right"
-              >
-                {t.hero.scrollHint}
-              </Text>
-            </Reveal>
           </Box>
+        </Flex>
+
+        {/** Bottom-centre scroll cue, matching the reference composition. */}
+        <Flex
+          mt={{ base: 8, md: 4 }}
+          justifyContent="center"
+          alignItems="center"
+          gap={3}
+        >
+          <Box
+            aria-hidden="true"
+            w="1px"
+            h="26px"
+            bgGradient="linear(to bottom, osAccent, transparent)"
+          />
+          <Text
+            fontFamily="mono"
+            fontSize="9px"
+            letterSpacing="0.18em"
+            textTransform="uppercase"
+            color="osTextMuted"
+          >
+            {t.hero.scrollHint}
+          </Text>
         </Flex>
       </Container>
 

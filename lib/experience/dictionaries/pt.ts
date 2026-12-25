@@ -15,6 +15,13 @@ import type { ExperienceDictionary } from './en';
  * compile error rather than an untranslated string in production.
  */
 export const pt: ExperienceDictionary = {
+  meta: {
+    title: 'Haessler León — Engenheiro Full Stack & Mobile',
+    description:
+      'HAESSLER WORLD — um pequeno mundo de engenharia 3D interativo de Haessler León, Engenheiro Full Stack e Mobile com 9+ anos construindo sistemas web, mobile e backend em produção em Curitiba, Brasil.',
+    recruiterDescription:
+      'Haessler León — Engenheiro Full Stack e Mobile com 9+ anos construindo sistemas web, mobile e backend em produção. Curitiba, Brasil.',
+  },
   system: {
     name: 'HΛESSLER_WORLD',
     status: 'SISTEMA ONLINE',
@@ -33,6 +40,7 @@ export const pt: ExperienceDictionary = {
     quickView: 'Visão Rápida',
     classicPortfolio: 'Portfólio Clássico',
     language: 'Idioma',
+    toggleTheme: 'Alternar tema',
   },
   nav: {
     system: 'SISTEMA',
@@ -246,6 +254,8 @@ export const pt: ExperienceDictionary = {
     previewTitle: 'PREVISÃO DE CONCEITO',
     previewTripLabel: 'VIAGEM',
     previewIllustrative: 'ILUSTRATIVO — DO SITE OFICIAL',
+    receives: 'recebe',
+    pays: 'paga',
     engineeringTitle: 'ENGENHARIA',
     engineeringLead:
       'Verificado a partir do produto e do portfólio legacy. Nada especulativo.',
@@ -290,8 +300,18 @@ export const pt: ExperienceDictionary = {
   },
   hero: {
     eyebrow: 'MUNDO DE ENGENHARIA INTERATIVO',
+    headlineLead: 'Transformo grandes ideias em',
+    headlineAccent: 'mundos digitais.',
     intro:
       'Construo sistemas em produção no web, mobile e backend — e me importa a arquitetura por trás deles.',
+    proofStrong: 'Engenharia com mentalidade de produto',
+    proofNote: 'Construo com curiosidade e propósito.',
+    floatCards: [
+      { icon: '⌘', title: 'Código limpo', note: 'Pronto para escalar' },
+      { icon: '✳', title: 'IA + ideias', note: 'Curiosidade em movimento' },
+      { icon: '◈', title: 'Produto primeiro', note: 'Útil por design' },
+      { icon: '↗', title: 'Publicar', note: 'Tornar realidade' },
+    ],
     readoutTitle: 'WORKSTATION.LEITURA',
     readoutMeta: 'AO VIVO',
     scrollHint: 'ROLE PARA EXPLORAR',
@@ -329,7 +349,7 @@ export const pt: ExperienceDictionary = {
         node: {
           where: 'Serviços de backend',
           why: 'Arquitetura de API e acesso a dados',
-          result: 'Zumetrics — 40% menos latência de consulta',
+          result: 'Zumetrics — agregação movida para a camada de dados',
         },
         nestjs: {
           where: 'Arquitetura de backend',
@@ -344,7 +364,7 @@ export const pt: ExperienceDictionary = {
         graphql: {
           where: 'Camada de acesso a dados',
           why: 'Um contrato tipado por cliente',
-          result: 'Zumetrics — 40% menos latência de consulta',
+          result: 'Zumetrics — agregação movida para a camada de dados',
         },
       },
     },
@@ -377,7 +397,7 @@ export const pt: ExperienceDictionary = {
             'Cada módulo nativo adiciona superfície para manter.',
           ],
           result:
-            '30K+ usuários ativos, 40% menos código duplicado e 25% mais velocidade de entrega.',
+            '30K+ usuários ativos; web e mobile compartilham uma camada de UI e domínio.',
         },
         latency: {
           title: 'Latência de consulta subindo em um dashboard em produção.',
@@ -396,7 +416,8 @@ export const pt: ExperienceDictionary = {
             'Um contrato agregado é mais barato por requisição, mas menos flexível para visões pontuais.',
             'Cache esconde consulta lenta se não for medido, então latência continuou sendo a métrica de referência.',
           ],
-          result: '40% menos latência de consulta.',
+          result:
+            'Agregação movida para a camada de dados; consultas medidas antes e depois.',
         },
         duplication: {
           title: 'Dois frontends duplicando o mesmo produto.',
@@ -414,7 +435,8 @@ export const pt: ExperienceDictionary = {
             'Código compartilhado exige fronteiras mais rígidas e disciplina de revisão.',
             'A extração custa tempo no começo para pagar nos ciclos seguintes.',
           ],
-          result: '40% menos duplicação de código e 25% mais velocidade de entrega.',
+          result:
+            'Implementações duplicadas removidas; web e mobile consomem uma camada compartilhada.',
         },
       },
     },
@@ -484,7 +506,7 @@ export const pt: ExperienceDictionary = {
         busi: {
           question: 'Fale sobre a Busi.',
           answer:
-            'Uma plataforma de transporte público para a América Latina: apps para passageiros e operadores, bilhetes digitais e integrações de pagamento. 30K+ usuários ativos, 40% menos código duplicado, 25% mais velocidade de entrega.',
+            'Uma plataforma de transporte público para a América Latina: apps para passageiros e operadores, bilhetes digitais e integrações de pagamento. 30K+ usuários ativos, com web e mobile compartilhando uma camada de UI e domínio.',
         },
         architecture: {
           question: 'Como você pensa arquitetura?',

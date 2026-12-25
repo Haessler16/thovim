@@ -15,7 +15,7 @@ import { Metric } from '../ui/Metric';
 import { Reveal } from '../ui/Reveal';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 import { experienceCases } from '../../lib/experience/cases';
-import { metrics } from '../../lib/experience/metrics';
+import { isVerifiedMetric, metrics } from '../../lib/experience/metrics';
 import { recruiter } from '../../lib/experience/content';
 
 /**
@@ -44,13 +44,16 @@ export const RecruiterProjects = () => {
           {recruiter.caseIds.map((caseId, position) => {
             const item = experienceCases[caseId];
             const copy = t.cases[caseId];
-            const headline = metrics[item.headlineMetricId];
+            const caseMetric = metrics[item.headlineMetricId];
+            // Only a verified figure is shown; brief-sourced headlines wait
+            // for evidence instead of reading as a confirmed result.
+            const headline = isVerifiedMetric(caseMetric) ? caseMetric : null;
 
             return (
               <Reveal key={caseId} delay={position * 0.05}>
                 <Glow
                   h="full"
-                  borderRadius="md"
+                  borderRadius="lg"
                   bg="osSurface"
                   p={{ base: 5, md: 6 }}
                   display="flex"
@@ -115,11 +118,13 @@ export const RecruiterProjects = () => {
                     gap={4}
                     flexWrap="wrap"
                   >
-                    <Metric
-                      size="sm"
-                      value={headline.value}
-                      label={t.metrics[item.headlineMetricId].label}
-                    />
+                    {headline && (
+                      <Metric
+                        size="sm"
+                        value={headline.value}
+                        label={t.metrics[headline.id].label}
+                      />
+                    )}
 
                     <Stack spacing={2} alignItems="flex-start">
                       <Link

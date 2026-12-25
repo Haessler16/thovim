@@ -30,6 +30,7 @@ export const Now = () => {
       index={sectionIndex('now')}
       title={t.nav.now}
       lead={t.sections.now.lead}
+      tone="blue"
     >
       <Reveal>
         <Box maxW="760px">

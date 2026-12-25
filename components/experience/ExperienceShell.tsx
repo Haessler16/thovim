@@ -1,5 +1,4 @@
 import { Box, Container, Flex, Link, Text } from '@chakra-ui/react';
-import { Global } from '@emotion/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Head from 'next/head';
 import NextLink from 'next/link';
@@ -8,7 +7,6 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import { BootSequence } from './BootSequence';
 import { SystemNavigation } from './SystemNavigation';
-import { Led } from '../ui/Glow';
 import { profile } from '../../lib/experience/content';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 
@@ -26,9 +24,9 @@ interface ExperienceShellProps {
  * head, navigation, viewport background — but shaped for the immersive page:
  * no legacy navbar, no VoxelDog on every route, full-width sections.
  *
- * The body colours are forced while this layout is mounted (Emotion `Global`
- * unmounts with it), so the legacy light theme cannot leak through behind the
- * dark surface.
+ * The global body colours come from the semantic theme tokens, so the
+ * experience and the legacy pages share one light/dark surface without any
+ * per-layout JavaScript override.
  */
 export const ExperienceShell = ({ children }: ExperienceShellProps) => {
   const t = useExperienceTranslation();
@@ -75,28 +73,13 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
 
   return (
     <>
-      <Global
-        styles={{
-          'body': { backgroundColor: '#05070A', color: '#E8F1F5' },
-        }}
-      />
-
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Haessler León — Full Stack &amp; Mobile Engineer</title>
-        <meta
-          name="description"
-          content="HAESSLER WORLD — a small interactive 3D engineering world by Haessler León, Full Stack & Mobile Engineer with 9+ years building production web, mobile and backend systems in Curitiba, Brazil."
-        />
+        <title>{t.meta.title}</title>
+        <meta name="description" content={t.meta.description} />
         <link rel="icon" href="/h_blue_light.jfif" />
-        <meta
-          property="og:title"
-          content="Haessler León — Full Stack & Mobile Engineer"
-        />
-        <meta
-          property="og:description"
-          content="9+ years building production web, mobile and backend systems."
-        />
+        <meta property="og:title" content={t.meta.title} />
+        <meta property="og:description" content={t.meta.description} />
         <meta property="og:type" content="profile" />
         {/* Same approach as the legacy shell: keep <html lang> in sync with the
             active locale without a client-side effect. */}
@@ -107,7 +90,7 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
         />
       </Head>
 
-      <Box bg="osBg" color="osText" minH="100vh">
+      <Box bg="osBg" color="osText" minH="100vh" overflowX="hidden">
         <Box
           as="a"
           href="#experience-content"
@@ -124,7 +107,12 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
           borderRadius="md"
           fontFamily="mono"
           fontSize="xs"
-          _focus={{ left: 4 }}
+          _focus={{
+            left: 4,
+            outline: '2px solid',
+            outlineColor: 'osAccent',
+            outlineOffset: '2px',
+          }}
         >
           {t.shell.skipToContent}
         </Box>
@@ -135,7 +123,14 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
           {children}
         </Box>
 
-        <Box as="footer" borderTopWidth="1px" borderColor="osBorder" py={10}>
+        <Box
+          as="footer"
+          bg="osInverted"
+          color="osOnInverted"
+          borderTopWidth="1px"
+          borderColor="osBorder"
+          py={10}
+        >
           <Container maxW="1080px" px={{ base: 5, md: 8 }}>
             <Flex
               direction={{ base: 'column', md: 'row' }}
@@ -144,11 +139,44 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
               justifyContent="space-between"
             >
               <Flex alignItems="center" gap={3} minW={0}>
-                <Led />
-                <Text fontFamily="mono" fontSize="xs" color="osTextMuted">
-                  {t.system.name} · {profile.name} · {profile.location}
-                </Text>
+                <Box
+                  aria-hidden="true"
+                  display="grid"
+                  placeItems="center"
+                  boxSize="35px"
+                  borderRadius="12px"
+                  bgGradient="linear(135deg, #1763D6 0%, #2378FF 55%, #52E6BD 100%)"
+                  transform="rotate(-7deg)"
+                  boxShadow="0 8px 22px rgba(35, 120, 255, 0.35)"
+                  color="#FFFFFF"
+                  fontFamily="heading"
+                  fontWeight="bold"
+                  fontSize="18px"
+                  lineHeight={1}
+                >
+                  H
+                </Box>
+
+                <Box minW={0}>
+                  <Text fontWeight="bold" fontSize="sm" letterSpacing="-0.04em">
+                    {t.system.name}
+                  </Text>
+                  <Text
+                    fontFamily="mono"
+                    fontSize="8px"
+                    letterSpacing="0.2em"
+                    textTransform="uppercase"
+                    color="osInvertedMuted"
+                    whiteSpace="nowrap"
+                  >
+                    {t.system.domains.join(' · ')}
+                  </Text>
+                </Box>
               </Flex>
+
+              <Text fontFamily="mono" fontSize="xs" color="osInvertedMuted">
+                {t.system.name} · {profile.name} · {profile.location}
+              </Text>
 
               <Flex gap={5} flexWrap="wrap" alignItems="center">
                 <Link
@@ -158,8 +186,8 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
                   fontSize="xs"
                   letterSpacing="0.12em"
                   textTransform="uppercase"
-                  color="osTextSecondary"
-                  _hover={{ color: 'osAccent' }}
+                  color="osInvertedMuted"
+                  _hover={{ color: 'osInvertedAccent' }}
                 >
                   {t.common.email}
                 </Link>
@@ -173,8 +201,8 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
                   fontSize="xs"
                   letterSpacing="0.12em"
                   textTransform="uppercase"
-                  color="osTextSecondary"
-                  _hover={{ color: 'osAccent' }}
+                  color="osInvertedMuted"
+                  _hover={{ color: 'osInvertedAccent' }}
                 >
                   {t.common.linkedin}
                 </Link>
@@ -188,8 +216,8 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
                   fontSize="xs"
                   letterSpacing="0.12em"
                   textTransform="uppercase"
-                  color="osTextSecondary"
-                  _hover={{ color: 'osAccent' }}
+                  color="osInvertedMuted"
+                  _hover={{ color: 'osInvertedAccent' }}
                 >
                   {t.common.github}
                 </Link>
@@ -201,8 +229,8 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
                   fontSize="xs"
                   letterSpacing="0.12em"
                   textTransform="uppercase"
-                  color="osTextMuted"
-                  _hover={{ color: 'osAccent' }}
+                  color="osInvertedMuted"
+                  _hover={{ color: 'osInvertedAccent' }}
                 >
                   {t.shell.classicPortfolio}
                 </Link>

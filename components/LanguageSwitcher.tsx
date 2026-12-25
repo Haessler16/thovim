@@ -8,6 +8,7 @@ import {
   MenuItem,
   MenuList,
   Text,
+  useColorModeValue,
 } from '@chakra-ui/react';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 
@@ -15,12 +16,14 @@ import { locales, localeNames, defaultLocale, Locale } from '../lib/i18n';
 
 interface LanguageSwitcherProps {
   /**
-   * Optional subset of locales. Legacy pages pass nothing and keep offering
-   * EN/ES/PT; the HAESSLER OS layer passes ['en', 'pt'].
+   * Optional subset of locales. Both the legacy pages and the HAESSLER WORLD
+   * layer offer all three by default; callers may still pass a subset.
    */
   locales?: Locale[];
   size?: 'sm' | 'xs';
   variant?: 'outline' | 'ghost';
+  /** Accessible name. Localized by the experience layer. */
+  ariaLabel?: string;
 }
 
 const flagByLocale: Record<Locale, string> = {
@@ -38,10 +41,12 @@ export const LanguageSwitcher = ({
   locales: availableLocales,
   size = 'sm',
   variant = 'outline',
+  ariaLabel = 'Change language',
 }: LanguageSwitcherProps = {}) => {
   const router = useRouter();
   const { locale, pathname, asPath, query } = router;
   const [isChanging, setIsChanging] = useState(false);
+  const activeItemBg = useColorModeValue('blue.50', 'whiteAlpha.200');
 
   const changeLocale = (nextLocale: Locale) => {
     if (nextLocale === locale || isChanging) return;
@@ -54,11 +59,9 @@ export const LanguageSwitcher = ({
   const activeLocale = (locale ?? defaultLocale) as Locale;
 
   /**
-   * Show one of the offered locales. The experience layer only offers EN/PT,
-   * so a visitor landing on /es/... (where it renders the English fallback)
-   * sees EN highlighted instead of an ES that is not in the list.
-   * Legacy pages pass no subset, so `activeLocale` is always offered and the
-   * behaviour there is unchanged.
+   * Show one of the offered locales. All current surfaces offer EN/ES/PT, but
+   * if a caller passes a subset and the visitor is on a locale outside it, the
+   * first offered locale is highlighted instead of one that is not shown.
    */
   const current: Locale = offeredLocales.includes(activeLocale)
     ? activeLocale
@@ -71,7 +74,7 @@ export const LanguageSwitcher = ({
         size={size}
         variant={variant}
         rightIcon={<ChevronDownIcon />}
-        aria-label="Change language"
+        aria-label={ariaLabel}
       >
         <Text as="span" fontSize="sm">
           {flagByLocale[current]} {current.toUpperCase()}
@@ -83,7 +86,7 @@ export const LanguageSwitcher = ({
           <MenuItem
             key={loc}
             onClick={() => changeLocale(loc)}
-            bg={loc === current ? 'whiteAlpha.200' : undefined}
+            bg={loc === current ? activeItemBg : undefined}
           >
             <Text mr={2}>{flagByLocale[loc]}</Text>
             {localeNames[loc]}

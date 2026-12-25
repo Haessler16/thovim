@@ -39,7 +39,7 @@ export const NexxoLab = () => {
   const [activeFlowNode, setActiveFlowNode] = useState<NexxoFlowId>('expense');
 
   return (
-    <ExperienceSection id="nexxo-lab" title={t.nexxo.title}>
+    <ExperienceSection id="nexxo-lab" title={t.nexxo.title} tone="mint">
       {/* — header — */}
       <Reveal>
         <Text
@@ -127,9 +127,9 @@ export const NexxoLab = () => {
 
             {/* — §7 WHY I BUILT IT — */}
             <Glow
-              accentColor="osAmber"
+              accentColor="osCoral"
               bg="osSurface"
-              borderRadius="md"
+              borderRadius="lg"
               p={{ base: 5, md: 6 }}
               mt={9}
             >
@@ -138,7 +138,7 @@ export const NexxoLab = () => {
                 fontSize="xs"
                 letterSpacing="0.18em"
                 textTransform="uppercase"
-                color="osAmber"
+                color="osCoral"
               >
                 {t.nexxo.whyTitle}
               </Text>
@@ -165,7 +165,7 @@ export const NexxoLab = () => {
                     lineHeight="1.6"
                     color="osTextMuted"
                   >
-                    <Text as="span" color="osAmber" mr={2}>
+                    <Text as="span" color="osCoral" mr={2}>
                       ›
                     </Text>
                     {t.nexxo.principles[principleKey]}
@@ -449,7 +449,8 @@ export const NexxoLab = () => {
                         fontSize="xs"
                         color={member.positive ? 'osAccentSoft' : 'osTextSecondary'}
                       >
-                        {member.positive ? 'receives' : 'pays'} {member.amount}
+                        {member.positive ? t.nexxo.receives : t.nexxo.pays}{' '}
+                        {member.amount}
                       </Text>
                     </Flex>
                   ))}

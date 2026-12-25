@@ -37,8 +37,8 @@ interface QuickViewPanelProps {
 /**
  * QUICK VIEW (§17): the 20–30 second recruiter read, on the page.
  *
- * Everything a recruiter needs in one scannable panel — name, role, the four
- * headline numbers, core stack, the three flagship projects, what Haessler is
+ * Everything a recruiter needs in one scannable panel — name, role, the
+ * headline numbers (verified metrics only), core stack, the three flagship projects, what Haessler is
  * looking for and how to reach him — without touching the 3D world. Closes
  * with the button, the overlay or Escape (the Drawer handles Escape).
  *
@@ -73,7 +73,7 @@ export const QuickViewPanel = ({ onClose }: QuickViewPanelProps) => {
 
   return (
     <Drawer isOpen placement="right" onClose={onClose} size={{ base: 'full', md: 'md' }}>
-      <DrawerOverlay bg="rgba(5, 7, 10, 0.7)" backdropFilter="blur(4px)" />
+      <DrawerOverlay bg="rgba(16, 45, 72, 0.45)" backdropFilter="blur(4px)" />
       <DrawerContent
         bg="osSurface"
         borderColor="osBorder"
@@ -114,8 +114,8 @@ export const QuickViewPanel = ({ onClose }: QuickViewPanelProps) => {
         </DrawerHeader>
 
         <DrawerBody px={6} py={5}>
-          {/* The four headline numbers, scannable in one glance. */}
-          <Glow active borderRadius="md" p={4} bg="osElevated">
+          {/* Headline numbers: verified metrics only, scannable in one glance. */}
+          <Glow active borderRadius="lg" p={4} bg="osElevated">
             <Flex flexWrap="wrap" gap={6}>
               {featuredMetrics.map((metric) => (
                 <Metric

@@ -102,7 +102,11 @@ const Classic: NextPage = () => {
             {t.index.work2}
             <br />
             <br />
-            <Link as={NextLink} href="/works" color="teal.200">
+            <Link
+              as={NextLink}
+              href="/works"
+              color={useColorModeValue('teal.700', 'teal.200')}
+            >
               {t.index.seeMyWork}
             </Link>
           </Paragraph>

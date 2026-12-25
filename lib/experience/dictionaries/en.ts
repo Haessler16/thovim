@@ -30,9 +30,17 @@ import type { MetricId } from '../metrics';
  *
  * Typed maps are used for id-keyed copy (`Record<MetricId, ...>`), so adding a
  * metric/case id in the data layer immediately surfaces a type error here and
- * in `pt.ts` until both locales are written. That is the parity guarantee.
+ * in `es.ts` / `pt.ts` until every locale is written. That is the parity
+ * guarantee.
  */
 export const en = {
+  meta: {
+    title: 'Haessler León — Full Stack & Mobile Engineer',
+    description:
+      'HAESSLER WORLD — a small interactive 3D engineering world by Haessler León, Full Stack & Mobile Engineer with 9+ years building production web, mobile and backend systems in Curitiba, Brazil.',
+    recruiterDescription:
+      'Haessler León — Full Stack & Mobile Engineer with 9+ years building production web, mobile and backend systems. Curitiba, Brazil.',
+  },
   system: {
     name: 'HΛESSLER_WORLD',
     status: 'SYSTEM ONLINE',
@@ -51,6 +59,7 @@ export const en = {
     quickView: 'Quick View',
     classicPortfolio: 'Classic Portfolio',
     language: 'Language',
+    toggleTheme: 'Toggle theme',
   },
   nav: {
     system: 'SYSTEM',
@@ -270,6 +279,8 @@ export const en = {
     previewTitle: 'CONCEPT PREVIEW',
     previewTripLabel: 'TRIP',
     previewIllustrative: 'ILLUSTRATIVE — FROM THE OFFICIAL SITE',
+    receives: 'receives',
+    pays: 'pays',
     engineeringTitle: 'ENGINEERING',
     engineeringLead:
       'Verified from the product and the legacy portfolio. Nothing speculative.',
@@ -318,8 +329,20 @@ export const en = {
   },
   hero: {
     eyebrow: 'INTERACTIVE ENGINEERING WORLD',
+    /** Display headline: lead + the word that carries the gradient. */
+    headlineLead: 'I turn big ideas into',
+    headlineAccent: 'digital worlds.',
     intro:
       'I build production systems across web, mobile and backend — and I care about the architecture behind them.',
+    proofStrong: 'Product-minded engineering',
+    proofNote: 'Building with curiosity and purpose.',
+    /** Four small floating notes around the workstation stage. */
+    floatCards: [
+      { icon: '⌘', title: 'Clean code', note: 'Built to scale' },
+      { icon: '✳', title: 'AI + ideas', note: 'Curiosity in motion' },
+      { icon: '◈', title: 'Product thinking', note: 'Useful by design' },
+      { icon: '↗', title: 'Ship it', note: 'Make it real' },
+    ],
     readoutTitle: 'WORKSTATION.READOUT',
     readoutMeta: 'LIVE',
     scrollHint: 'SCROLL TO EXPLORE',
@@ -367,7 +390,7 @@ export const en = {
         node: {
           where: 'Backend services',
           why: 'API architecture and data access',
-          result: 'Zumetrics — 40% lower query latency',
+          result: 'Zumetrics — aggregation moved into the data layer',
         },
         nestjs: {
           where: 'Backend architecture',
@@ -382,7 +405,7 @@ export const en = {
         graphql: {
           where: 'Data access layer',
           why: 'A single typed contract per client',
-          result: 'Zumetrics — 40% lower query latency',
+          result: 'Zumetrics — aggregation moved into the data layer',
         },
       } satisfies Record<
         ToolId,
@@ -418,7 +441,7 @@ export const en = {
             'Every native module adds surface area that has to be maintained.',
           ],
           result:
-            '30K+ active users, 40% less duplicated code and 25% faster feature delivery.',
+            '30K+ active users; web and mobile share one UI and domain layer.',
         },
         latency: {
           title: 'Query latency climbing on a live dashboard.',
@@ -437,7 +460,8 @@ export const en = {
             'One aggregated contract is cheaper per request but less flexible for one-off views.',
             'Caching hides slow queries unless it is measured, so latency stayed the metric of record.',
           ],
-          result: '40% lower query latency.',
+          result:
+            'Aggregation moved closer to the data layer; queries measured before and after.',
         },
         duplication: {
           title: 'Two frontends duplicating the same product.',
@@ -455,7 +479,8 @@ export const en = {
             'Shared code demands stricter boundaries and review discipline.',
             'Extraction costs time up front to pay back in later release cycles.',
           ],
-          result: '40% less code duplication and 25% faster feature delivery.',
+          result:
+            'Duplicated implementations removed; web and mobile consume one shared layer.',
         },
       } satisfies Record<
         ProblemId,
@@ -538,7 +563,7 @@ export const en = {
         busi: {
           question: 'Tell me about Busi.',
           answer:
-            'A public transport platform for Latin America: passenger and operator apps, digital tickets and payment integrations. 30K+ active users, 40% less duplicated code, 25% faster feature delivery.',
+            'A public transport platform for Latin America: passenger and operator apps, digital tickets and payment integrations. 30K+ active users, with web and mobile sharing one UI and domain layer.',
         },
         architecture: {
           question: 'How do you approach architecture?',

@@ -53,6 +53,7 @@ export const ProblemLab = () => {
       index={sectionIndex('problems')}
       title={t.nav.problems}
       lead={t.sections.problems.lead}
+      tone="blue"
     >
       <Flex direction={{ base: 'column', lg: 'row' }} gap={{ base: 8, lg: 12 }}>
         <Box w={{ lg: '320px' }} flexShrink={0}>
@@ -70,11 +71,12 @@ export const ProblemLab = () => {
                   display="block"
                   textAlign="left"
                   whiteSpace="normal"
-                  bg={isActive ? 'osElevated' : 'transparent'}
+                  bg={isActive ? 'osAccentTint' : 'osSurface'}
                   borderColor={isActive ? 'osAccent' : 'osBorder'}
-                  _hover={{ borderColor: 'osAccent' }}
+                  borderRadius="md"
+                  _hover={{ borderColor: 'osAccent', bg: 'osAccentTint' }}
                   _focusVisible={{
-                    boxShadow: '0 0 0 3px rgba(0, 229, 255, 0.45)',
+                    boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)',
                     outline: 'none',
                   }}
                   onClick={() => setActiveProblemId(problem.id)}
@@ -104,7 +106,7 @@ export const ProblemLab = () => {
         </Box>
 
         <Box flex="1 1 0" minW={0}>
-          <Glow active bg="osSurface" borderRadius="md" p={{ base: 5, md: 7 }}>
+          <Glow active bg="osSurface" borderRadius="lg" p={{ base: 5, md: 7 }}>
             <Text fontSize="sm" lineHeight="1.7" color="osTextSecondary">
               {copy.summary}
             </Text>

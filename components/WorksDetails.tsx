@@ -1,5 +1,12 @@
 import NextLink from 'next/link';
-import { Heading, Box, Image, Link, Badge } from '@chakra-ui/react';
+import {
+  Heading,
+  Box,
+  Image,
+  Link,
+  Badge,
+  useColorModeValue,
+} from '@chakra-ui/react';
 import { ChevronRightIcon } from '@chakra-ui/icons';
 import { useTranslation } from '../lib/dictionaries';
 
@@ -8,7 +15,11 @@ export const Title = ({ children }) => {
 
   return (
     <Box>
-      <Link as={NextLink} href="/works" color="red">
+      <Link
+        as={NextLink}
+        href="/works"
+        color={useColorModeValue('red.600', 'red.300')}
+      >
         {t.worksDetails.backToWorks}
       </Link>
 

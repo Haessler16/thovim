@@ -6,25 +6,34 @@ interface GlowProps extends Omit<BoxProps, 'children'> {
   /** Selected/active state. Reserved for a handful of moments, not every card. */
   active?: boolean;
   /**
-   * Chakra color token for the ring (e.g. `osViolet`). Defaults to the cyan
+   * Chakra color token for the ring (e.g. `osMint`). Defaults to the blue
    * primary; semantic accents are passed by the few callers that earn them.
    */
   accentColor?: string;
 }
 
+/**
+ * Soft halos instead of neon: a 1px ring plus a wide, low-opacity shadow.
+ * Values are the Sky & Mint accents at low alpha so light mode stays airy.
+ */
 const haloByAccent: Record<string, string> = {
-  osAccent: '0 0 0 1px rgba(0, 229, 255, 0.35), 0 0 22px rgba(0, 229, 255, 0.10)',
-  osElectricBlue: '0 0 0 1px rgba(61, 139, 255, 0.35), 0 0 22px rgba(61, 139, 255, 0.10)',
-  osViolet: '0 0 0 1px rgba(139, 92, 246, 0.35), 0 0 22px rgba(139, 92, 246, 0.10)',
-  osMagenta: '0 0 0 1px rgba(225, 79, 209, 0.35), 0 0 22px rgba(225, 79, 209, 0.10)',
-  osAmber: '0 0 0 1px rgba(245, 169, 127, 0.35), 0 0 22px rgba(245, 169, 127, 0.10)',
+  osAccent:
+    '0 10px 30px rgba(35, 120, 255, 0.12), 0 0 0 1px rgba(35, 120, 255, 0.28)',
+  osElectricBlue:
+    '0 10px 30px rgba(35, 120, 255, 0.12), 0 0 0 1px rgba(35, 120, 255, 0.28)',
+  osMint:
+    '0 10px 30px rgba(82, 230, 189, 0.18), 0 0 0 1px rgba(8, 122, 99, 0.26)',
+  osCoral:
+    '0 10px 30px rgba(174, 72, 38, 0.12), 0 0 0 1px rgba(174, 72, 38, 0.24)',
+  osLime:
+    '0 10px 30px rgba(199, 255, 74, 0.22), 0 0 0 1px rgba(85, 112, 0, 0.3)',
 };
 
 /**
  * Restrained accent ring.
  *
  * The accent budget for the whole experience is roughly 3%, so this is a thin
- * ring plus a very soft halo instead of the usual neon drop shadow.
+ * ring plus a very soft halo instead of the usual heavy drop shadow.
  */
 export const Glow = ({
   children,
@@ -35,7 +44,9 @@ export const Glow = ({
   <Box
     borderWidth="1px"
     borderColor={active ? accentColor : 'osBorder'}
-    boxShadow={active ? haloByAccent[accentColor] ?? haloByAccent.osAccent : undefined}
+    boxShadow={
+      active ? (haloByAccent[accentColor] ?? haloByAccent.osAccent) : undefined
+    }
     transition="border-color 160ms ease, box-shadow 160ms ease"
     {...boxProps}
   >
@@ -50,7 +61,7 @@ export const Led = ({ active = true }: { active?: boolean }) => (
     display="inline-block"
     boxSize="6px"
     borderRadius="full"
-    bg={active ? 'osAccent' : 'osTextMuted'}
+    bg={active ? 'osMint' : 'osTextMuted'}
     className={active ? 'os-led' : undefined}
   />
 );

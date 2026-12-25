@@ -23,8 +23,8 @@ import { useTranslation } from '../lib/dictionaries';
 const LinkItem = ({ href, path, children }) => {
   const active = path === href;
   const inactiveColor = useColorModeValue('gray.800', 'gray.200');
-  const activeColor = useColorModeValue('gray.200', 'gray.800');
-  const activeBg = useColorModeValue('purple.500', 'orange.200');
+  const activeColor = useColorModeValue('white', 'gray.800');
+  const activeBg = useColorModeValue('purple.600', 'orange.200');
 
   return (
     <Link

@@ -28,13 +28,34 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
       overflow="hidden"
       borderBottomWidth="1px"
       borderColor="osBorder"
+      bg="osBg"
     >
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        top="-160px"
+        right="-8%"
+        boxSize={{ base: '300px', md: '480px' }}
+        borderRadius="full"
+        bg="radial-gradient(circle, rgba(82, 230, 189, 0.34), rgba(82, 230, 189, 0) 68%)"
+        pointerEvents="none"
+      />
+      <Box
+        aria-hidden="true"
+        position="absolute"
+        top="-140px"
+        left="-10%"
+        boxSize={{ base: '280px', md: '420px' }}
+        borderRadius="full"
+        bg="radial-gradient(circle, rgba(35, 120, 255, 0.22), rgba(35, 120, 255, 0) 70%)"
+        pointerEvents="none"
+      />
       <Box
         aria-hidden="true"
         position="absolute"
         inset={0}
         className="os-grid-bg"
-        opacity={0.55}
+        opacity={0.6}
       />
 
       {/* Fades the grid back into the page background so it never competes. */}
@@ -42,7 +63,7 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
         aria-hidden="true"
         position="absolute"
         inset={0}
-        bgGradient="linear(to bottom, transparent, transparent 40%, osBg)"
+        bgGradient="linear(to bottom, transparent 35%, osBg)"
       />
 
       <Container
@@ -56,7 +77,7 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
           fontSize="xs"
           letterSpacing="0.24em"
           textTransform="uppercase"
-          color="osAccent"
+          color="osMint"
         >
           {t.recruiter.sceneTitle}
         </Text>

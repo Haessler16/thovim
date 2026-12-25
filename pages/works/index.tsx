@@ -11,6 +11,7 @@ import {
   Tag,
   Flex,
   Highlight,
+  useColorModeValue,
 } from '@chakra-ui/react';
 import { useMemo } from 'react';
 import { Section } from '../../components/Section';
@@ -93,8 +94,11 @@ const featuredWorks = [
 ];
 
 // Experience Card Component
-const ExperienceCard = ({ title, subtitle, description }) => (
-  <Card bg="transparent" borderRadius="lg" border="1px" shadow="lg">
+const ExperienceCard = ({ title, subtitle, description }) => {
+  const highlightColor = useColorModeValue('teal.700', 'teal.100');
+
+  return (
+    <Card bg="transparent" borderRadius="lg" border="1px" shadow="lg">
     <CardHeader>
       <Heading size="lg" textAlign="center">
         {title}
@@ -110,7 +114,7 @@ const ExperienceCard = ({ title, subtitle, description }) => (
             <Highlight
               query={QUERY_HIGHLIGHT}
               styles={{
-                color: 'teal.100',
+                color: highlightColor,
               }}
             >
               {item}
@@ -119,8 +123,9 @@ const ExperienceCard = ({ title, subtitle, description }) => (
         ))}
       </UnorderedList>
     </CardBody>
-  </Card>
-);
+    </Card>
+  );
+};
 
 // Project Card Component
 const ProjectCard = ({ title, subtitle, description }) => (

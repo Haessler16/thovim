@@ -39,6 +39,7 @@ export const AILab = () => {
       index={sectionIndex('aiLab')}
       title={t.nav.aiLab}
       lead={t.sections.aiLab.lead}
+      tone="blue"
     >
       <Reveal>
         <Flex
@@ -48,7 +49,7 @@ export const AILab = () => {
           bg="osSurface"
           borderWidth="1px"
           borderColor="osBorder"
-          borderRadius="md"
+          borderRadius="lg"
           p={5}
         >
           <Text
@@ -87,7 +88,7 @@ export const AILab = () => {
             letterSpacing="0.18em"
             textTransform="uppercase"
             /** AI's semantic accent (§14): magenta, only in this lab. */
-            color="osMagenta"
+            color="osMint"
           >
             {t.sections.aiLab.askLabel}
           </Text>
@@ -106,12 +107,12 @@ export const AILab = () => {
                   display="block"
                   textAlign="left"
                   whiteSpace="normal"
-                  bg={isActive ? 'osElevated' : 'transparent'}
+                  bg={isActive ? 'osMintTint' : 'transparent'}
                   borderLeftWidth="2px"
-                  borderColor={isActive ? 'osMagenta' : 'transparent'}
-                  _hover={{ bg: 'osElevated' }}
+                  borderColor={isActive ? 'osMint' : 'transparent'}
+                  _hover={{ bg: 'osMintTint' }}
                   _focusVisible={{
-                    boxShadow: '0 0 0 3px rgba(0, 229, 255, 0.45)',
+                    boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)',
                     outline: 'none',
                   }}
                   onClick={() => setActiveQuestionId(questionId)}

@@ -6,7 +6,7 @@ import { featuredMetricIds, type MetricId } from './metrics';
  *
  * Division of responsibility, on purpose:
  *   - this file  -> facts, ids, links, structure (locale-independent)
- *   - dictionaries -> every human-readable sentence (EN + PT)
+ *   - dictionaries -> every human-readable sentence (EN + ES + PT)
  *
  * Nothing here should ever contain prose, and nothing in the dictionaries
  * should ever contain a URL or a number.
@@ -54,7 +54,8 @@ export const profile: Profile = {
  *
  * Not `as const` / not nullable-by-accident: set to `null` to hide every CV
  * button at once if a link stops working. The UI resolves the active locale
- * through `resolveCvLink`; Spanish (legacy-only locale) falls back to EN.
+ * through `resolveCvLink`; Spanish has no dedicated CV URL yet, so it falls
+ * back to the English document.
  */
 export const cvByLocale: { en: string; pt: string } | null = {
   en: 'https://drive.google.com/file/d/1Vou2Jy-KtSa8T8aL2A47JdROfeTFuOky/view?usp=drive_link',
@@ -325,13 +326,12 @@ export type WorldAreaId = (typeof worldAreaIds)[number];
 export type WorldAreaAccent =
   | 'osAccent'
   | 'osElectricBlue'
-  | 'osViolet'
-  | 'osMagenta'
-  | 'osAmber';
+  | 'osMint'
+  | 'osCoral';
 
 export interface WorldArea {
   id: WorldAreaId;
-  /** Semantic accent: MOBILE electric blue, WEB3 violet, AI magenta, HUMAN amber. */
+  /** Semantic accent: MOBILE blue, WEB3 / AI mint, HUMAN warm coral. */
   accent: WorldAreaAccent;
   /** Case file backing the area's proof. Areas without one link to a section. */
   caseId: CaseId | null;
@@ -348,7 +348,7 @@ export const worldAreas: WorldArea[] = [
   },
   {
     id: 'web3',
-    accent: 'osViolet',
+    accent: 'osMint',
     caseId: 'decentralfi',
     headlineMetricId: 'transactionSuccess',
   },
@@ -366,13 +366,13 @@ export const worldAreas: WorldArea[] = [
   },
   {
     id: 'ai',
-    accent: 'osMagenta',
+    accent: 'osMint',
     caseId: null,
     headlineMetricId: null,
   },
   {
     id: 'human',
-    accent: 'osAmber',
+    accent: 'osCoral',
     caseId: null,
     headlineMetricId: null,
   },

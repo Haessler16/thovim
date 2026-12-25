@@ -17,6 +17,10 @@ import {
   type SceneStatus,
 } from './SceneContainer';
 import type { WorldAreaId } from '../../lib/experience/content';
+import { palette } from '../../lib/experience/palette';
+
+/** The current mascot. Swap this path for a lynx later — nothing else moves. */
+export const DEFAULT_MASCOT_URL = '/dog.glb';
 
 interface WorkstationSceneProps {
   label?: string;
@@ -31,6 +35,8 @@ interface WorkstationSceneProps {
   onActivateArea?: (areaId: WorldAreaId) => void;
   /** Imperative API handed to the hero once the scene exists. */
   onReady?: (api: WorldSceneApi) => void;
+  /** Mascot GLB path. Defaults to the dog; a lynx only needs this prop. */
+  mascotUrl?: string;
 }
 
 export interface WorldSceneApi {
@@ -53,10 +59,10 @@ function buildScreenTexture(
   const g = canvas.getContext('2d');
   if (!g) throw new Error('2D context unavailable');
 
-  g.fillStyle = '#0B1117';
+  g.fillStyle = palette.sceneScreen;
   g.fillRect(0, 0, canvas.width, canvas.height);
 
-  g.fillStyle = '#111A22';
+  g.fillStyle = palette.sceneScreenHeader;
   g.fillRect(0, 0, canvas.width, 44);
   ['#ff5f57', '#febc2e', '#28c840'].forEach((color, index) => {
     g.fillStyle = color;
@@ -65,15 +71,15 @@ function buildScreenTexture(
     g.fill();
   });
 
-  g.fillStyle = '#00E5FF';
+  g.fillStyle = palette.blue;
   g.font = '700 46px "JetBrains Mono", monospace';
   g.fillText(systemName, 40, 138);
 
-  g.fillStyle = '#4CC9FF';
+  g.fillStyle = palette.mintDeep;
   g.font = '24px "JetBrains Mono", monospace';
   g.fillText(systemStatus, 40, 190);
 
-  g.fillStyle = '#8A9AA5';
+  g.fillStyle = palette.inkSecondary;
   g.font = '20px "JetBrains Mono", monospace';
   domains.forEach((domain, index) => {
     const column = index % 2;
@@ -81,7 +87,7 @@ function buildScreenTexture(
     g.fillText(domain, 40 + column * 280, 252 + row * 40);
   });
 
-  g.fillStyle = 'rgba(0,0,0,0.10)';
+  g.fillStyle = 'rgba(16, 45, 72, 0.07)';
   for (let y = 0; y < canvas.height; y += 4) {
     g.fillRect(0, y, canvas.width, 1);
   }
@@ -128,41 +134,59 @@ export function createWorkstationScene(
   camera.position.copy(DEFAULT_LANDSCAPE.position);
   camera.lookAt(DEFAULT_LANDSCAPE.target);
 
-  // — lighting: cool ambient, soft key, cyan rim, screen glow.
-  const ambient = new THREE.AmbientLight(0x3a4a58, 0.85);
-  const key = new THREE.DirectionalLight(0xbfe9ff, 1.0);
+  // — lighting: bright studio ambience, mint rim, soft screen glow.
+  const ambient = new THREE.AmbientLight(0xffffff, 1.15);
+  const hemisphere = new THREE.HemisphereLight(0xdff7ff, 0xd6f8ee, 1.0);
+  const key = new THREE.DirectionalLight(0xffffff, 1.35);
   key.position.set(2.6, 4.2, 2.4);
-  const rim = new THREE.DirectionalLight(0x00e5ff, 0.55);
+  const rim = new THREE.DirectionalLight(0x52e6bd, 0.7);
   rim.position.set(-3.2, 2.4, -2.6);
-  const screenGlow = new THREE.PointLight(0x9fd8ff, 1.3, 6);
+  const screenGlow = new THREE.PointLight(0x9fd8ff, 0.85, 6);
   screenGlow.position.set(0, 1.4, 0.4);
-  world.add(ambient, key, rim, screenGlow);
+  world.add(ambient, hemisphere, key, rim, screenGlow);
 
-  // — materials.
+  // — materials: pale lab surfaces with blue-tinted edges.
   const frameMaterial = new THREE.MeshStandardMaterial({
-    color: 0x111a22,
-    metalness: 0.35,
-    roughness: 0.55,
+    color: 0xf8fdff,
+    metalness: 0.15,
+    roughness: 0.45,
   });
   const deskMaterial = new THREE.MeshStandardMaterial({
-    color: 0x0e1620,
-    metalness: 0.2,
-    roughness: 0.85,
+    color: 0xe5f7ff,
+    metalness: 0.05,
+    roughness: 0.8,
   });
   const darkMaterial = new THREE.MeshStandardMaterial({
-    color: 0x0a1016,
-    metalness: 0.3,
-    roughness: 0.7,
+    color: 0xc7e2f1,
+    metalness: 0.2,
+    roughness: 0.6,
   });
 
-  // — ground disc.
+  // — mint platform disc + thin accent ring.
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(2.8, 48),
-    new THREE.MeshBasicMaterial({ color: 0x070b10 })
+    new THREE.MeshStandardMaterial({
+      color: 0xe4f7f0,
+      roughness: 1,
+      transparent: true,
+      opacity: 0.92,
+    })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.005;
   world.add(ground);
+
+  const groundRing = new THREE.Mesh(
+    new THREE.TorusGeometry(2.8, 0.008, 8, 64),
+    new THREE.MeshBasicMaterial({
+      color: 0x52e6bd,
+      transparent: true,
+      opacity: 0.65,
+    })
+  );
+  groundRing.rotation.x = -Math.PI / 2;
+  groundRing.position.y = 0.002;
+  world.add(groundRing);
 
   // — desk and legs.
   const desk = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 1.5), deskMaterial);
@@ -204,7 +228,7 @@ export function createWorkstationScene(
 
   const led = new THREE.Mesh(
     new THREE.SphereGeometry(0.012, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 0x00e5ff })
+    new THREE.MeshBasicMaterial({ color: 0xc7ff4a })
   );
   led.position.set(0.72, 0.9, -0.3);
   world.add(led);
@@ -215,7 +239,10 @@ export function createWorkstationScene(
   keyboard.rotation.x = -0.05;
   world.add(keyboard);
 
-  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.17, 24), darkMaterial);
+  const mug = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.085, 0.075, 0.17, 24),
+    new THREE.MeshStandardMaterial({ color: 0x52e6bd, roughness: 0.55 })
+  );
   mug.position.set(1.0, 0.555, 0.3);
   world.add(mug);
 
@@ -232,11 +259,11 @@ export function createWorkstationScene(
 
   const bookA = new THREE.Mesh(
     new THREE.BoxGeometry(0.3, 0.04, 0.22),
-    new THREE.MeshStandardMaterial({ color: 0x8a5a3b, roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ color: 0x2378ff, roughness: 0.7 })
   );
   const bookB = new THREE.Mesh(
     new THREE.BoxGeometry(0.26, 0.035, 0.19),
-    new THREE.MeshStandardMaterial({ color: 0x1a2730, roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ color: 0x52e6bd, roughness: 0.7 })
   );
   bookA.position.set(1.35, 0.5, -0.35);
   bookB.position.set(1.34, 0.538, -0.34);
@@ -253,14 +280,14 @@ export function createWorkstationScene(
   const floaterSpecs = [
     {
       geo: new THREE.OctahedronGeometry(0.16) as THREE.BufferGeometry,
-      color: 0x3d8bff,
+      color: 0x2378ff,
       pos: [-1.7, 2.0, 0.1],
       speed: 0.5,
       phase: 0,
     },
     {
       geo: new THREE.IcosahedronGeometry(0.13) as THREE.BufferGeometry,
-      color: 0x00e5ff,
+      color: 0x52e6bd,
       pos: [1.75, 2.25, -0.3],
       speed: 0.65,
       phase: 1.8,
@@ -270,7 +297,7 @@ export function createWorkstationScene(
       : [
           {
             geo: new THREE.TorusKnotGeometry(0.1, 0.035, 64, 8),
-            color: 0x8b5cf6,
+            color: 0xc7ff4a,
             pos: [0.1, 2.5, -0.9],
             speed: 0.4,
             phase: 3.1,
@@ -296,10 +323,23 @@ export function createWorkstationScene(
     count: isMobile ? 50 : 160,
     bounds: { x: 4, y: 4.5, z: 3 },
   });
+  // — a soft mint pad grounds the mascot on the desk, even on pale surfaces.
+  const mascotPad = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.4, 0.44, 0.02, 32),
+    new THREE.MeshStandardMaterial({
+      color: 0x52e6bd,
+      transparent: true,
+      opacity: 0.4,
+      roughness: 0.5,
+    })
+  );
+  mascotPad.position.set(-1.15, 0.48, 0.3);
+  world.add(mascotPad);
+
   const mascot = createMascot(ctx, {
-    url: '/dog.glb',
+    url: props.mascotUrl ?? DEFAULT_MASCOT_URL,
     desiredHeight: isMobile ? 0.7 : 0.85,
-    position: [-1.15, 0.47, 0.3],
+    position: [-1.15, 0.5, 0.3],
     rotationY: 0.55,
   });
 
@@ -457,6 +497,7 @@ export const WorkstationScene = ({
   onHoverArea,
   onActivateArea,
   onReady,
+  mascotUrl,
 }: WorkstationSceneProps) => {
   const latest = useRef({
     onHoverArea,
@@ -476,12 +517,12 @@ export const WorkstationScene = ({
         systemName,
         systemStatus,
         domains,
+        mascotUrl,
         onHoverArea: (areaId) => latest.current.onHoverArea?.(areaId),
         onActivateArea: (areaId) => latest.current.onActivateArea?.(areaId),
         onReady: (api) => latest.current.onReady?.(api),
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
+    [systemName, systemStatus, domains, mascotUrl]
   );
 
   return (
