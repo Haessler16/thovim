@@ -64,7 +64,6 @@ export const pt: ExperienceDictionary = {
     whatsapp: 'WhatsApp',
     location: 'Localização',
     years: 'Anos',
-    yearsValue: '9+ anos',
     backHome: 'Voltar ao início',
   },
   metrics: {
@@ -315,6 +314,11 @@ export const pt: ExperienceDictionary = {
     readoutTitle: 'WORKSTATION.LEITURA',
     readoutMeta: 'AO VIVO',
     scrollHint: 'ROLE PARA EXPLORAR',
+    exploreProjects: 'Explorar projetos',
+    contactCta: 'Fale comigo',
+    stageHint: 'Selecione um objeto para abrir o caso',
+    stageLoading: 'Preparando a estação de trabalho…',
+    stageUnavailable: 'Cena 3D indisponível — exibindo a leitura técnica.',
   },
   sections: {
     system: {

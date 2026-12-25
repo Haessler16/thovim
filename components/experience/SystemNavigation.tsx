@@ -9,7 +9,7 @@ import {
 } from '@chakra-ui/react';
 import { useReducedMotion } from 'framer-motion';
 import NextLink from 'next/link';
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { ThemeToggleButton } from '../ThemeToggleButton';
@@ -23,15 +23,11 @@ import {
 /**
  * HAESSLER WORLD navigation.
  *
- * Reference-shaped: a sticky glass bar with the brand mark on the left, the
- * section anchors in the middle and the two controls a visitor always needs —
- * language and theme — plus the quick view and a way out to the classic
- * portfolio. The scroll-spy and the anchor behaviour are unchanged; only the
- * arrangement follows the approved design.
- *
- * On small screens the anchors move to their own horizontally scrolling row
- * instead of collapsing into a hamburger: one tap beats two, and there is no
- * drawer state to manage.
+ * A sticky glass bar with the brand mark on the left and the controls a
+ * visitor always needs — language and theme — plus quick view and a way out to
+ * the classic portfolio. The section anchors sit in one editorial index row:
+ * fully visible on desktop and horizontally scrollable on small screens, with
+ * no drawer state to manage.
  */
 export const SystemNavigation = () => {
   const t = useExperienceTranslation();
@@ -88,45 +84,6 @@ export const SystemNavigation = () => {
     setActiveAnchor(anchor);
   };
 
-  /** One anchor row, reused by the inline (md+) and scrolling (mobile) bars. */
-  const anchorLinks = (): ReactNode =>
-    experienceSections.map((section) => {
-      const isActive = activeAnchor === section.anchor;
-
-      return (
-        <Link
-          key={section.id}
-          as={NextLink}
-          href={`/#${section.anchor}`}
-          onClick={(event) => handleAnchorClick(event, section.anchor)}
-          display="flex"
-          alignItems="baseline"
-          gap={2}
-          flexShrink={0}
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="0.16em"
-          textTransform="uppercase"
-          whiteSpace="nowrap"
-          color={isActive ? 'osAccent' : 'osTextSecondary'}
-          borderBottomWidth="2px"
-          borderColor={isActive ? 'osLime' : 'transparent'}
-          pb={1}
-          _hover={{ color: 'osAccent', borderColor: 'osLime' }}
-          _focusVisible={{
-            outline: '3px solid',
-            outlineColor: 'osAccent',
-            outlineOffset: '4px',
-          }}
-        >
-          <Text as="span" color={isActive ? 'osAccent' : 'osTextMuted'}>
-            {section.index}
-          </Text>
-          {t.nav[section.id]}
-        </Link>
-      );
-    });
-
   return (
     <Box
       as="header"
@@ -138,7 +95,7 @@ export const SystemNavigation = () => {
       borderBottomWidth="1px"
       borderColor="osBorder"
     >
-      <Container maxW="1240px" px={{ base: 4, md: 8 }} py={{ base: 2.5, md: 3 }}>
+      <Container maxW="1240px" px={{ base: 4, md: 8 }} py={2.5}>
         <Flex alignItems="center" justifyContent="space-between" gap={4}>
           <Flex alignItems="center" gap={3} flexShrink={0} minW={0}>
             <Link
@@ -218,20 +175,6 @@ export const SystemNavigation = () => {
             </Flex>
           </Flex>
 
-          <Flex
-            as="nav"
-            aria-label={t.system.name}
-            gap={{ md: 5, lg: 7 }}
-            overflowX="auto"
-            flex={1}
-            minW={0}
-            display={{ base: 'none', md: 'flex' }}
-            px={2}
-            sx={{ scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
-          >
-            {anchorLinks()}
-          </Flex>
-
           <Flex alignItems="center" gap={{ base: 2, md: 3 }} flexShrink={0}>
             <LanguageSwitcher
               locales={experienceLocales}
@@ -277,7 +220,6 @@ export const SystemNavigation = () => {
               color="osTextMuted"
               whiteSpace="nowrap"
               /* Always visible, including on mobile. */
-              display="inline"
               flexShrink={0}
               _hover={{ color: 'osAccent' }}
               _focusVisible={{
@@ -291,18 +233,56 @@ export const SystemNavigation = () => {
           </Flex>
         </Flex>
 
-        {/* Anchors keep their own row on small screens: always visible, no drawer. */}
+        {/* One editorial section index row: fully visible on desktop, scrollable on mobile. */}
         <Flex
           as="nav"
           aria-label={t.system.name}
-          gap={5}
+          gap={{ base: 5, md: 4, xl: 8 }}
           overflowX="auto"
-          display={{ base: 'flex', md: 'none' }}
-          pt={2.5}
+          display="flex"
+          mt={{ base: 2.5, md: 2 }}
+          pt={{ base: 0, md: 2 }}
           pb={1}
+          borderTopWidth={{ base: '0', md: '1px' }}
+          borderColor="osBorder"
           sx={{ scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
         >
-          {anchorLinks()}
+          {experienceSections.map((section) => {
+            const isActive = activeAnchor === section.anchor;
+
+            return (
+              <Link
+                key={section.id}
+                as={NextLink}
+                href={`/#${section.anchor}`}
+                onClick={(event) => handleAnchorClick(event, section.anchor)}
+                display="flex"
+                alignItems="baseline"
+                gap={2}
+                flexShrink={0}
+                fontFamily="mono"
+                fontSize={{ base: 'xs', md: '11px', xl: 'xs' }}
+                letterSpacing={{ base: '0.14em', md: '0.12em', xl: '0.16em' }}
+                textTransform="uppercase"
+                whiteSpace="nowrap"
+                color={isActive ? 'osAccent' : 'osTextSecondary'}
+                borderBottomWidth="2px"
+                borderColor={isActive ? 'osLime' : 'transparent'}
+                pb={1}
+                _hover={{ color: 'osAccent', borderColor: 'osLime' }}
+                _focusVisible={{
+                  outline: '3px solid',
+                  outlineColor: 'osAccent',
+                  outlineOffset: '4px',
+                }}
+              >
+                <Text as="span" color={isActive ? 'osAccent' : 'osTextMuted'}>
+                  {section.index}
+                </Text>
+                {t.nav[section.id]}
+              </Link>
+            );
+          })}
         </Flex>
       </Container>
     </Box>

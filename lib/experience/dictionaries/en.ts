@@ -83,7 +83,6 @@ export const en = {
     whatsapp: 'WhatsApp',
     location: 'Location',
     years: 'Years',
-    yearsValue: '9+ years',
     backHome: 'Back to start',
   },
   metrics: {
@@ -346,6 +345,11 @@ export const en = {
     readoutTitle: 'WORKSTATION.READOUT',
     readoutMeta: 'LIVE',
     scrollHint: 'SCROLL TO EXPLORE',
+    exploreProjects: 'Explore projects',
+    contactCta: 'Get in touch',
+    stageHint: 'Select an object to open its case file',
+    stageLoading: 'Preparing the workstation…',
+    stageUnavailable: '3D scene unavailable — showing the technical readout.',
   },
   sections: {
     system: {

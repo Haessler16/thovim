@@ -8,6 +8,7 @@ import {
   sectionAnchor,
   sectionIndex,
 } from '../../lib/experience/content';
+import { getVerifiedMetric } from '../../lib/experience/metrics';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 
 /**
@@ -18,6 +19,7 @@ import { useExperienceTranslation } from '../../lib/experience/dictionaries';
  */
 export const WhoAmI = () => {
   const t = useExperienceTranslation();
+  const yearsMetric = getVerifiedMetric('years');
 
   return (
     <ExperienceSection
@@ -55,9 +57,11 @@ export const WhoAmI = () => {
           <Reveal delay={0.05}>
             <ReadoutRow label={t.common.location}>{profile.location}</ReadoutRow>
 
-            <ReadoutRow label={t.common.years}>
-              {t.common.yearsValue}
-            </ReadoutRow>
+            {yearsMetric && (
+              <ReadoutRow label={t.common.years}>
+                {yearsMetric.value}
+              </ReadoutRow>
+            )}
 
             <ReadoutRow label={t.sections.system.focusLabel}>
               {t.sections.system.focus}

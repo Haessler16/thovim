@@ -51,14 +51,14 @@ export const ExperienceSection = ({
     as="section"
     id={id}
     /** Clears the sticky navigation when an anchor is followed. */
-    scrollMarginTop={{ base: '112px', md: '76px' }}
+    scrollMarginTop={{ base: '124px', md: '116px' }}
     bg={toneBg[tone]}
     borderTopWidth="1px"
     borderColor="osBorder"
     py={{ base: spacing.section.mobile, md: spacing.section.desktop }}
   >
     <Container
-      maxW="1080px"
+      maxW="1240px"
       px={{ base: spacing.container.mobile, md: spacing.container.desktop }}
     >
       {/**
