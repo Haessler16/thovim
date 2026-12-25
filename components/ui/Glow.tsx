@@ -14,7 +14,7 @@ interface GlowProps extends Omit<BoxProps, 'children'> {
 
 /**
  * Soft halos instead of neon: a 1px ring plus a wide, low-opacity shadow.
- * Values are the Sky & Mint accents at low alpha so light mode stays airy.
+ * Values are the Pastel accents at low alpha so light mode stays airy.
  */
 const haloByAccent: Record<string, string> = {
   osAccent:
@@ -24,7 +24,7 @@ const haloByAccent: Record<string, string> = {
   osMint:
     '0 10px 30px rgba(82, 230, 189, 0.18), 0 0 0 1px rgba(8, 122, 99, 0.26)',
   osCoral:
-    '0 10px 30px rgba(174, 72, 38, 0.12), 0 0 0 1px rgba(174, 72, 38, 0.24)',
+    '0 10px 30px rgba(169, 71, 42, 0.12), 0 0 0 1px rgba(169, 71, 42, 0.24)',
   osLime:
     '0 10px 30px rgba(199, 255, 74, 0.22), 0 0 0 1px rgba(85, 112, 0, 0.3)',
 };

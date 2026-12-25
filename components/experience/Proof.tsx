@@ -5,7 +5,11 @@ import { Led } from '../ui/Glow';
 import { Metric } from '../ui/Metric';
 import { Reveal } from '../ui/Reveal';
 import { experienceCases } from '../../lib/experience/cases';
-import { metricList, verifiedMetricList } from '../../lib/experience/metrics';
+import {
+  isVerifiedMetric,
+  metricList,
+  verifiedMetricList,
+} from '../../lib/experience/metrics';
 import { sectionAnchor, sectionIndex } from '../../lib/experience/content';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 
@@ -15,6 +19,7 @@ import { useExperienceTranslation } from '../../lib/experience/dictionaries';
  * Outcomes, not skill bars. Every card links back to the case file it came
  * from, and each one declares where its number comes from:
  *
+ *  - `owner-confirmed`: confirmed by the portfolio owner (first-party evidence)
  *  - `repository`: already documented in the portfolio/CV
  *  - `brief`: supplied in the brief and not yet verifiable in the repo
  *
@@ -39,7 +44,7 @@ export const Proof = () => {
       <SimpleGrid columns={{ base: 2, md: 3, lg: 4 }} spacing={{ base: 4, md: 6 }}>
         {visibleMetrics.map((metric, position) => {
           const copy = t.metrics[metric.id];
-          const isVerified = metric.source === 'repository';
+          const isVerified = isVerifiedMetric(metric);
           const evidenceHref = metric.caseId
             ? experienceCases[metric.caseId].legacyHref
             : undefined;

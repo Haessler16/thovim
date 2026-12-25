@@ -2,6 +2,7 @@ import { Box, Container, Flex, Heading, Text } from '@chakra-ui/react';
 import type { ReactNode } from 'react';
 
 import { Reveal } from '../ui/Reveal';
+import { spacing } from '../../lib/experience/tokens';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 
 interface ExperienceSectionProps {
@@ -54,9 +55,12 @@ export const ExperienceSection = ({
     bg={toneBg[tone]}
     borderTopWidth="1px"
     borderColor="osBorder"
-    py={{ base: 14, md: 20 }}
+    py={{ base: spacing.section.mobile, md: spacing.section.desktop }}
   >
-    <Container maxW="1080px" px={{ base: 5, md: 8 }}>
+    <Container
+      maxW="1080px"
+      px={{ base: spacing.container.mobile, md: spacing.container.desktop }}
+    >
       {/**
        * Header rhythm from the approved reference: small tracked kicker with
        * a gradient rule, a large display title beside it, and the one-line

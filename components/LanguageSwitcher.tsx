@@ -8,7 +8,6 @@ import {
   MenuItem,
   MenuList,
   Text,
-  useColorModeValue,
 } from '@chakra-ui/react';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 
@@ -24,6 +23,8 @@ interface LanguageSwitcherProps {
   variant?: 'outline' | 'ghost';
   /** Accessible name. Localized by the experience layer. */
   ariaLabel?: string;
+  /** 'world' tints the active item with the world tokens; legacy keeps its own. */
+  tone?: 'legacy' | 'world';
 }
 
 const flagByLocale: Record<Locale, string> = {
@@ -42,11 +43,12 @@ export const LanguageSwitcher = ({
   size = 'sm',
   variant = 'outline',
   ariaLabel = 'Change language',
+  tone = 'legacy',
 }: LanguageSwitcherProps = {}) => {
   const router = useRouter();
   const { locale, pathname, asPath, query } = router;
   const [isChanging, setIsChanging] = useState(false);
-  const activeItemBg = useColorModeValue('blue.50', 'whiteAlpha.200');
+  const activeItemBg = tone === 'world' ? 'osAccentTint' : 'whiteAlpha.200';
 
   const changeLocale = (nextLocale: Locale) => {
     if (nextLocale === locale || isChanging) return;

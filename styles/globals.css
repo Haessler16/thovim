@@ -16,20 +16,34 @@ a {
 }
 
 /* ------------------------------------------------------------------
-   HAESSLER OS utilities.
+   HAESSLER WORLD utilities — Pastel + Light + Technical.
    Additive only: nothing above this line changes, so the legacy site
    keeps rendering exactly as before. Used by the experience/recruiter
    layer instead of shipping another CSS framework.
    ------------------------------------------------------------------ */
 
+/*
+ * World page background. The `body[data-surface="world"]` selector only
+ * applies on world routes, so `/classic` keeps its original background in
+ * both modes. `data-surface` is separate from Chakra's `data-theme` colour
+ * mode attribute on <html>, which drives the dark semantic tokens.
+ */
+body[data-surface="world"] {
+  background-color: #fbf8f6;
+}
+
+html[data-theme="dark"] body[data-surface="world"] {
+  background-color: #121620;
+}
+
 /* Very low-contrast engineering grid. 3% accent budget lives elsewhere. */
 .os-grid-bg {
   background-image: linear-gradient(
       to right,
-      rgba(35, 120, 255, 0.09) 1px,
+      rgba(23, 99, 214, 0.06) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgba(35, 120, 255, 0.09) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(23, 99, 214, 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -41,8 +55,8 @@ a {
   pointer-events: none;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(16, 45, 72, 0.035) 0px,
-    rgba(16, 45, 72, 0.035) 1px,
+    rgba(16, 45, 72, 0.03) 0px,
+    rgba(16, 45, 72, 0.03) 1px,
     transparent 1px,
     transparent 3px
   );
@@ -50,7 +64,7 @@ a {
 
 .os-panel {
   position: relative;
-  border: 1px solid #cfe7f4;
+  border: 1px solid #e4ddf0;
   background-color: #ffffff;
 }
 
@@ -67,47 +81,47 @@ a {
 }
 
 .os-hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 34px rgba(35, 120, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(23, 99, 214, 0.1);
 }
 
 /* Dark mode counterparts (Chakra toggles a class on <html>). */
 .chakra-ui-dark .os-grid-bg {
   background-image: linear-gradient(
       to right,
-      rgba(111, 168, 255, 0.1) 1px,
+      rgba(143, 184, 255, 0.08) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgba(111, 168, 255, 0.1) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(143, 184, 255, 0.08) 1px, transparent 1px);
 }
 
 .chakra-ui-dark .os-scanlines::after {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(234, 246, 255, 0.025) 0px,
-    rgba(234, 246, 255, 0.025) 1px,
+    rgba(247, 245, 255, 0.02) 0px,
+    rgba(247, 245, 255, 0.02) 1px,
     transparent 1px,
     transparent 3px
   );
 }
 
 .chakra-ui-dark .os-panel {
-  border-color: #23445d;
-  background-color: #0e2132;
+  border-color: #3a4658;
+  background-color: #1b212d;
 }
 
 .chakra-ui-dark .os-led {
-  box-shadow: 0 0 0 3px rgba(82, 230, 189, 0.22),
-    0 0 10px rgba(82, 230, 189, 0.6);
+  box-shadow: 0 0 0 3px rgba(123, 235, 205, 0.22),
+    0 0 10px rgba(123, 235, 205, 0.6);
 }
 
 .chakra-ui-dark .os-hover-lift:hover {
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* Hero backdrop: a faint engineering dot field, faded toward the copy. */
 .os-hero-dots {
-  background-image: radial-gradient(rgba(35, 120, 255, 0.3) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(23, 99, 214, 0.22) 1px, transparent 1px);
   background-size: 24px 24px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 70%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 70%);
@@ -171,7 +185,7 @@ a {
 }
 
 .chakra-ui-dark .os-hero-dots {
-  background-image: radial-gradient(rgba(111, 168, 255, 0.34) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(143, 184, 255, 0.26) 1px, transparent 1px);
 }
 
 .os-caret::after {

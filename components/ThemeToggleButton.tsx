@@ -5,11 +5,20 @@ import React from 'react';
 
 export const ThemeToggleButton = ({
   label = 'Toggle Theme',
+  tone = 'legacy',
 }: {
   /** Accessible name. The experience layer passes a localized one. */
   label?: string;
+  /**
+   * 'world' uses the HAESSLER WORLD tokens. 'legacy' keeps the original
+   * purple/orange button so the classic site does not change.
+   */
+  tone?: 'legacy' | 'world';
 } = {}) => {
   const { toggleColorMode } = useColorMode();
+  const legacyScheme = useColorModeValue('purple', 'orange');
+  const isWorld = tone === 'world';
+
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
@@ -22,15 +31,21 @@ export const ThemeToggleButton = ({
       >
         <IconButton
           aria-label={label}
-          colorScheme="blue"
-          variant="outline"
-          borderColor="osBorder"
-          color="osText"
-          _hover={{ borderColor: 'osAccent', color: 'osAccent' }}
-          _focusVisible={{
-            boxShadow: '0 0 0 3px rgba(35, 120, 255, 0.4)',
-            outline: 'none',
-          }}
+          colorScheme={isWorld ? 'blue' : legacyScheme}
+          {...(isWorld
+            ? {
+                variant: 'outline',
+                borderColor: 'osBorder',
+                color: 'osText',
+                _hover: { borderColor: 'osAccent', color: 'osAccent' },
+                _focusVisible: {
+                  outline: '3px solid',
+                  outlineColor: 'osAccent',
+                  outlineOffset: '4px',
+                  boxShadow: 'none',
+                },
+              }
+            : {})}
           icon={useColorModeValue(<MoonIcon />, <SunIcon />)}
           onClick={toggleColorMode}
         ></IconButton>

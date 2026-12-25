@@ -1,7 +1,7 @@
 # Project instructions — HAESSLER WORLD redesign
 
 ## Goal
-Implement a production-quality visual redesign of the existing HAESSLER portfolio using the approved direction **Sky & Mint**, with selective **Electric Lime** accents. Treat this as a careful evolution of the current repository, not a greenfield rewrite.
+Implement a production-quality visual redesign of the existing HAESSLER portfolio using the approved direction **Pastel + Light + Technical**. Treat this as a careful evolution of the current repository, not a greenfield rewrite.
 
 ## Required first steps
 1. Inspect `package.json`, lockfile, Next.js configuration, `pages/_app.tsx`, theme/provider setup, current home page, shared layouts, dictionaries, and existing animation/3D components before editing.
@@ -19,13 +19,16 @@ Implement a production-quality visual redesign of the existing HAESSLER portfoli
 - Existing project detail pages include work such as DecentralFi, Busi, Zumetrics, Nexxo and other projects. Inventory the actual repository and preserve all existing work.
 
 ## Design direction
-- Primary: bright electric blue `#2378FF`, mint `#52E6BD`, airy background `#F2FBFF`, deep readable text `#102D48`, muted text `#55728A`.
-- Secondary section backgrounds: pale blue `#E5F7FF`, pale mint `#EDFFF5`.
-- Accent only: Electric Lime `#C7FF4A`. Reserve it for small details, active states, icon highlights, tiny decorative moments, and occasional hover borders. Do not make lime a dominant background.
-- Aim for a colorful, playful, technically credible, modern engineering studio / retro-futuristic workstation. It should feel lively and optimistic, not dark, opaque, gloomy, childish, or overloaded.
-- Keep light mode as the default unless the existing app has a stronger established convention. Preserve the existing light/dark control if present; make both modes readable and consistent with this palette.
-- 3D dog mascot remains part of the visual identity. Build around the existing dog GLB and keep a clear abstraction so a lynx model can replace it later without changing page layout or scene architecture.
-- Strong motion is welcome where it adds meaning, but motion must not harm readability, navigation, performance, or accessibility.
+- Primary: **Pastel + Light + Technical** (editorial publication + interactive digital lab).
+- Base: canvas `#FBF8F6`, surface `#FFFFFF`, border `#E4DDF0`, ink `#102D48`, secondary `#52616F`.
+- Pastel surfaces: lavender `#EFE8FF`, peach `#FFE6D9`, mint `#E2F7EF`, sky `#E4F0FF`, butter `#FFF3D6`.
+- Accents only: electric blue `#1763D6` / `#2378FF`, deep mint `#087A63` / `#52E6BD`, lime `#C7FF4A`. Never use `#2378FF` as small text on white, and never white text on pastel surfaces.
+- Typography: Manrope (display/body) and JetBrains Mono (labels, data, technical details), loaded with `next/font`; `/classic` keeps its original font.
+- Keep light mode as the default for the new experience. Preserve the theme toggle; keep both modes readable.
+- 3D dog mascot (`public/dog.glb`) remains part of the visual identity and stays complementary to the content.
+- Motion is subtle and short; respect `prefers-reduced-motion`; no new animation libraries.
+- `/classic` and legacy routes keep their original theme (`legacyTheme`); new global styles are scoped to `body[data-surface="world"]` (Chakra owns `data-theme` for light/dark).
+- Metrics: only `owner-confirmed` and `repository` figures are public. Never publish `brief` metrics in production.
 
 ## Architecture and implementation constraints
 - Keep the existing Next.js Pages Router unless the current repo proves it has already migrated. Do not migrate routers.

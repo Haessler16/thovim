@@ -7,10 +7,15 @@ import type { ReactNode } from 'react';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { Led } from '../ui/Glow';
 import {
+  useWorldFontVariables,
+  worldFontClassName,
+} from '../experience/WorldFonts';
+import {
   experienceLocales,
   useExperienceTranslation,
 } from '../../lib/experience/dictionaries';
 import { profile } from '../../lib/experience/content';
+import { fontStacks } from '../../lib/experience/tokens';
 
 interface RecruiterLayoutProps {
   children: ReactNode;
@@ -30,6 +35,8 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
   const t = useExperienceTranslation();
   const router = useRouter();
   const locale = router.locale ?? 'en';
+
+  useWorldFontVariables();
 
   return (
     <>
@@ -53,7 +60,14 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
         />
       </Head>
 
-      <Box bg="osBg" color="osText" minH="100vh" overflowX="hidden">
+      <Box
+        className={worldFontClassName}
+        style={{ fontFamily: fontStacks.body }}
+        bg="osBg"
+        color="osText"
+        minH="100vh"
+        overflowX="hidden"
+      >
         <Box
           as="a"
           href="#recruiter-content"
@@ -134,7 +148,29 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
                 size="xs"
                 variant="outline"
                 ariaLabel={t.shell.language}
+                tone="world"
               />
+
+              <Link
+                as={NextLink}
+                href="/classic"
+                /* Visible on every breakpoint, including mobile. */
+                display="inline-block"
+                fontFamily="mono"
+                fontSize={{ base: '10px', sm: 'xs' }}
+                letterSpacing="0.14em"
+                textTransform="uppercase"
+                color="osTextMuted"
+                whiteSpace="nowrap"
+                _hover={{ color: 'osAccent' }}
+                _focusVisible={{
+                  outline: '3px solid',
+                  outlineColor: 'osAccent',
+                  outlineOffset: '4px',
+                }}
+              >
+                {t.shell.classicPortfolio}
+              </Link>
 
               <Link
                 as={NextLink}
@@ -159,9 +195,34 @@ export const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
 
         <Box as="footer" borderTopWidth="1px" borderColor="osBorder" py={8}>
           <Container maxW="1080px">
-            <Text fontFamily="mono" fontSize="xs" color="osTextMuted">
-              {profile.name} · {profile.location}
-            </Text>
+            <Flex
+              direction={{ base: 'column', sm: 'row' }}
+              gap={4}
+              alignItems={{ sm: 'center' }}
+              justifyContent="space-between"
+            >
+              <Text fontFamily="mono" fontSize="xs" color="osTextMuted">
+                {profile.name} · {profile.location}
+              </Text>
+
+              <Link
+                as={NextLink}
+                href="/classic"
+                fontFamily="mono"
+                fontSize="xs"
+                letterSpacing="0.12em"
+                textTransform="uppercase"
+                color="osTextMuted"
+                _hover={{ color: 'osAccent' }}
+                _focusVisible={{
+                  outline: '3px solid',
+                  outlineColor: 'osAccent',
+                  outlineOffset: '4px',
+                }}
+              >
+                {t.shell.classicPortfolio}
+              </Link>
+            </Flex>
           </Container>
         </Box>
       </Box>

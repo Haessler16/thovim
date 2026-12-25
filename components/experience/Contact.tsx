@@ -16,9 +16,9 @@ import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 /**
  * CONTACT.
  *
- * The statement lives in a gradient CTA panel (the reference's closing block).
- * The gradient stays on the blue → teal side of the palette so white text
- * keeps AA contrast across the whole panel — mint never gets under a paragraph.
+ * The statement lives in a pastel CTA panel (lavender → sky → mint) with ink
+ * text, so contrast clears AA across the whole panel. Blue stays an accent on
+ * the primary button; no white text sits on a pastel surface.
  *
  * The CV and WhatsApp buttons only render when `profile.links` actually holds a
  * URL — both are `null` today, so the section never offers a dead link. Adding
@@ -44,9 +44,9 @@ export const Contact = () => {
           borderRadius={{ base: '24px', md: '31px' }}
           px={{ base: 6, md: 14 }}
           py={{ base: 9, md: 14 }}
-          bgGradient="linear(120deg, #1763D6 0%, #1457C9 55%, #0F7E8C 100%)"
-          boxShadow="0 25px 70px rgba(35, 120, 255, 0.24)"
-          color="#FFFFFF"
+          bgGradient="linear(135deg, #EFE8FF 0%, #E4F0FF 55%, #E2F7EF 100%)"
+          boxShadow="0 18px 40px rgba(23, 99, 214, 0.1)"
+          color="osText"
         >
           {/** Concentric outlines: the reference's decorative rings. */}
           <Box
@@ -58,8 +58,8 @@ export const Contact = () => {
             top="-210px"
             borderRadius="full"
             border="1px solid"
-            borderColor="rgba(255, 255, 255, 0.17)"
-            boxShadow="0 0 0 22px rgba(255, 255, 255, 0.035), 0 0 0 48px rgba(255, 255, 255, 0.03)"
+            borderColor="rgba(16, 45, 72, 0.1)"
+            boxShadow="0 0 0 22px rgba(16, 45, 72, 0.035), 0 0 0 48px rgba(16, 45, 72, 0.03)"
             pointerEvents="none"
           />
           <Box
@@ -71,8 +71,8 @@ export const Contact = () => {
             bottom="-180px"
             borderRadius="full"
             border="1px solid"
-            borderColor="rgba(255, 255, 255, 0.17)"
-            boxShadow="0 0 0 20px rgba(255, 255, 255, 0.03)"
+            borderColor="rgba(16, 45, 72, 0.1)"
+            boxShadow="0 0 0 20px rgba(16, 45, 72, 0.03)"
             pointerEvents="none"
           />
           <Box
@@ -83,7 +83,7 @@ export const Contact = () => {
             left="-90px"
             bottom="-140px"
             borderRadius="full"
-            bg="radial-gradient(circle, rgba(82, 230, 189, 0.45), transparent 70%)"
+            bg="radial-gradient(circle, rgba(82, 230, 189, 0.32), transparent 70%)"
             pointerEvents="none"
           />
 
@@ -101,7 +101,7 @@ export const Contact = () => {
                   width="20px"
                   height="2px"
                   borderRadius="full"
-                  bg="rgba(255, 255, 255, 0.75)"
+                  bg="rgba(16, 45, 72, 0.35)"
                 />
                 <Text
                   fontFamily="mono"
@@ -109,7 +109,7 @@ export const Contact = () => {
                   fontWeight="bold"
                   letterSpacing="0.18em"
                   textTransform="uppercase"
-                  color="rgba(255, 255, 255, 0.82)"
+                  color="osAccent"
                 >
                   {t.nav.contact}
                 </Text>
@@ -122,12 +122,18 @@ export const Contact = () => {
                 fontSize={{ base: '2.25rem', md: '3.25rem' }}
                 lineHeight="1.05"
                 letterSpacing="-0.03em"
-                color="#FFFFFF"
+                color="osText"
               >
                 {t.sections.contact.statement}
               </Heading>
 
-              <Text mt={4} maxW="510px" fontSize="13px" lineHeight="1.8">
+              <Text
+                mt={4}
+                maxW="510px"
+                fontSize="13px"
+                lineHeight="1.8"
+                color="osTextSecondary"
+              >
                 {t.sections.contact.lead}
               </Text>
 
@@ -135,21 +141,21 @@ export const Contact = () => {
                 as="a"
                 href={`mailto:${profile.links.email}`}
                 mt={7}
-                bg="#FFFFFF"
-                color="#1457C9"
-                borderRadius="14px"
+                bg="#1763D6"
+                color="#FFFFFF"
+                borderRadius="12px"
                 fontFamily="mono"
                 fontSize="xs"
                 fontWeight="bold"
                 letterSpacing="0.16em"
                 textTransform="uppercase"
                 px={6}
-                boxShadow="0 12px 28px rgba(8, 30, 70, 0.24)"
-                transition="transform 200ms ease, box-shadow 200ms ease"
-                _hover={{ transform: 'translateY(-3px)' }}
+                boxShadow="0 10px 24px rgba(23, 99, 214, 0.22)"
+                transition="transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease"
+                _hover={{ transform: 'translateY(-2px)', bg: '#1452B8' }}
                 _focusVisible={{
                   outline: '3px solid',
-                  outlineColor: '#FFFFFF',
+                  outlineColor: '#102D48',
                   outlineOffset: '4px',
                 }}
               >

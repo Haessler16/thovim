@@ -147,17 +147,17 @@ export function createWorkstationScene(
 
   // — materials: pale lab surfaces with blue-tinted edges.
   const frameMaterial = new THREE.MeshStandardMaterial({
-    color: 0xf8fdff,
+    color: 0xffffff,
     metalness: 0.15,
     roughness: 0.45,
   });
   const deskMaterial = new THREE.MeshStandardMaterial({
-    color: 0xe5f7ff,
+    color: 0xe4f0ff,
     metalness: 0.05,
     roughness: 0.8,
   });
   const darkMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc7e2f1,
+    color: 0xcbd9ee,
     metalness: 0.2,
     roughness: 0.6,
   });
@@ -166,7 +166,7 @@ export function createWorkstationScene(
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(2.8, 48),
     new THREE.MeshStandardMaterial({
-      color: 0xe4f7f0,
+      color: 0xf1ecfa,
       roughness: 1,
       transparent: true,
       opacity: 0.92,

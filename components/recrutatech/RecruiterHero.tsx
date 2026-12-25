@@ -3,7 +3,7 @@ import { Box, Container, Flex, Heading, Text } from '@chakra-ui/react';
 import { MagneticButton } from '../ui/MagneticButton';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
 import { profile } from '../../lib/experience/content';
-import { metrics } from '../../lib/experience/metrics';
+import { getVerifiedMetric } from '../../lib/experience/metrics';
 import type { RecruiterSource } from '../../lib/experience/content';
 
 interface RecruiterHeroProps {
@@ -13,6 +13,7 @@ interface RecruiterHeroProps {
 
 export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
   const t = useExperienceTranslation();
+  const yearsMetric = getVerifiedMetric('years');
 
   const sourceNote =
     source === 'nfc'
@@ -37,7 +38,7 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
         right="-8%"
         boxSize={{ base: '300px', md: '480px' }}
         borderRadius="full"
-        bg="radial-gradient(circle, rgba(82, 230, 189, 0.34), rgba(82, 230, 189, 0) 68%)"
+        bg="radial-gradient(circle, rgba(82, 230, 189, 0.26), rgba(82, 230, 189, 0) 68%)"
         pointerEvents="none"
       />
       <Box
@@ -47,7 +48,7 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
         left="-10%"
         boxSize={{ base: '280px', md: '420px' }}
         borderRadius="full"
-        bg="radial-gradient(circle, rgba(35, 120, 255, 0.22), rgba(35, 120, 255, 0) 70%)"
+        bg="radial-gradient(circle, rgba(23, 99, 214, 0.16), rgba(23, 99, 214, 0) 70%)"
         pointerEvents="none"
       />
       <Box
@@ -119,10 +120,14 @@ export const RecruiterHero = ({ source }: RecruiterHeroProps) => {
           textTransform="uppercase"
           color="osTextMuted"
         >
-          <Text color="osText">
-            {metrics.years.value} {t.common.years}
-          </Text>
-          <Text aria-hidden="true">{t.recruiter.metaSeparator}</Text>
+          {yearsMetric && (
+            <>
+              <Text color="osText">
+                {yearsMetric.value} {t.common.years}
+              </Text>
+              <Text aria-hidden="true">{t.recruiter.metaSeparator}</Text>
+            </>
+          )}
           <Text>{profile.location}</Text>
         </Flex>
 

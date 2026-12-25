@@ -39,28 +39,28 @@ const caseAccent: Record<CaseId, string> = {
 };
 
 /**
- * Cover band + blob per case: palette-only, no colour outside Sky & Mint.
+ * Cover band + blob per case: pastel-only bands from the official palette.
  * The band flips with the colour mode so a dark page never carries a light
- * rectangle; the blobs stay saturated because they are the brand colours.
+ * rectangle; the blobs stay saturated because they are the accent colours.
  */
 const caseArt: Record<
   CaseId,
   { light: string; dark: string; blob: string }
 > = {
   busi: {
-    light: 'linear-gradient(135deg, #E5F7FF 0%, #EDFFF5 100%)',
-    dark: 'linear-gradient(135deg, #0C2233 0%, #0B2622 100%)',
+    light: 'linear-gradient(135deg, #E4F0FF 0%, #EFE8FF 100%)',
+    dark: 'linear-gradient(135deg, #162235 0%, #241F3A 100%)',
     blob: 'linear-gradient(140deg, #2378FF 0%, #52E6BD 100%)',
   },
   decentralfi: {
-    light: 'linear-gradient(135deg, #EDFFF5 0%, #E8F2FF 100%)',
-    dark: 'linear-gradient(135deg, #0B2622 0%, #0C2233 100%)',
+    light: 'linear-gradient(135deg, #E2F7EF 0%, #E4F0FF 100%)',
+    dark: 'linear-gradient(135deg, #142A27 0%, #162235 100%)',
     blob: 'linear-gradient(140deg, #52E6BD 0%, #1763D6 100%)',
   },
   zumetrics: {
-    light: 'linear-gradient(135deg, #E8F2FF 0%, #F2FBFF 100%)',
-    dark: 'linear-gradient(135deg, #0C2233 0%, #0E2132 100%)',
-    blob: 'linear-gradient(140deg, #1763D6 0%, #12B9C8 100%)',
+    light: 'linear-gradient(135deg, #FFE6D9 0%, #EFE8FF 100%)',
+    dark: 'linear-gradient(135deg, #33231C 0%, #241F3A 100%)',
+    blob: 'linear-gradient(140deg, #1763D6 0%, #2378FF 100%)',
   },
 };
 
@@ -101,7 +101,7 @@ export const CaseFiles = () => {
                 transition="border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease"
                 _hover={{
                   borderColor: 'osLime',
-                  boxShadow: '0 25px 60px rgba(35, 120, 255, 0.16)',
+                  boxShadow: '0 18px 40px rgba(23, 99, 214, 0.12)',
                 }}
               >
                 {/**
@@ -147,7 +147,7 @@ export const CaseFiles = () => {
                     bg="osSurface"
                     border="1px solid"
                     borderColor="osBorder"
-                    boxShadow="0 14px 30px rgba(35, 120, 255, 0.18)"
+                    boxShadow="0 10px 24px rgba(23, 99, 214, 0.14)"
                     color={accent}
                     fontFamily="heading"
                     fontWeight="bold"

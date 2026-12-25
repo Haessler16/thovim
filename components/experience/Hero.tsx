@@ -36,8 +36,7 @@ import {
 } from '../../lib/experience/content';
 import { experienceCases } from '../../lib/experience/cases';
 import {
-  isVerifiedMetric,
-  metrics,
+  getVerifiedMetric,
   metricsForCase,
 } from '../../lib/experience/metrics';
 import { nexxoProductUrl } from '../../lib/experience/nexxo';
@@ -70,7 +69,7 @@ const floatPositions = [
 
 /** One tint per note, so the four read as different objects, not a list. */
 const floatTints = [
-  { bg: '#E3EFFF', color: 'osAccent' },
+  { bg: 'osSurfaceSky', color: 'osAccent' },
   { bg: 'osMintTint', color: 'osMint' },
   { bg: 'osAccentTint', color: 'osAccent' },
   { bg: 'rgba(199, 255, 74, 0.35)', color: 'osLimeDeep' },
@@ -456,13 +455,12 @@ export const Hero = () => {
   };
 
   const hovered = hoveredArea ? worldAreaMap[hoveredArea] : null;
-  const hoveredMetricRaw =
-    hovered?.headlineMetricId != null ? metrics[hovered.headlineMetricId] : null;
-  /** Hover chip only carries a number the repo already documents. */
+  /** Hover chip and readout only show verified numbers. */
   const hoveredMetric =
-    hoveredMetricRaw && isVerifiedMetric(hoveredMetricRaw)
-      ? hoveredMetricRaw
+    hovered?.headlineMetricId != null
+      ? getVerifiedMetric(hovered.headlineMetricId)
       : null;
+  const yearsMetric = getVerifiedMetric('years');
 
   return (
     <Box
@@ -482,7 +480,7 @@ export const Hero = () => {
         left="-12%"
         boxSize={{ base: '360px', md: '560px' }}
         borderRadius="full"
-        bg="radial-gradient(circle, rgba(82, 230, 189, 0.38), rgba(82, 230, 189, 0) 68%)"
+        bg="radial-gradient(circle, rgba(82, 230, 189, 0.26), rgba(82, 230, 189, 0) 68%)"
         pointerEvents="none"
       />
       <Box
@@ -492,7 +490,7 @@ export const Hero = () => {
         right="-10%"
         boxSize={{ base: '320px', md: '520px' }}
         borderRadius="full"
-        bg="radial-gradient(circle, rgba(35, 120, 255, 0.26), rgba(35, 120, 255, 0) 70%)"
+        bg="radial-gradient(circle, rgba(23, 99, 214, 0.16), rgba(23, 99, 214, 0) 70%)"
         pointerEvents="none"
       />
 
@@ -536,10 +534,10 @@ export const Hero = () => {
                 px={3}
                 py={2}
                 borderWidth="1px"
-                borderColor="rgba(35, 120, 255, 0.18)"
+                borderColor="rgba(23, 99, 214, 0.16)"
                 borderRadius="full"
                 bg="osSurface"
-                boxShadow="0 8px 24px rgba(35, 120, 255, 0.08)"
+                boxShadow="0 8px 24px rgba(23, 99, 214, 0.07)"
               >
                 <Led />
                 <Text
@@ -571,7 +569,7 @@ export const Hero = () => {
                 <Box
                   as="span"
                   display="inline-block"
-                  bgGradient="linear(to right, osAccent, #12B9C8, osMint)"
+                  bgGradient="linear(to right, osAccent, osMint)"
                   bgClip="text"
                   color="transparent"
                 >
@@ -656,7 +654,7 @@ export const Hero = () => {
                 <Flex aria-hidden="true" pl={1} flexShrink={0}>
                   {[
                     { glyph: 'H', bg: 'linear-gradient(135deg, #2378FF, #1763D6)', color: '#FFFFFF' },
-                    { glyph: '{ }', bg: 'linear-gradient(135deg, #52E6BD, #2378FF)', color: '#FFFFFF' },
+                    { glyph: '{ }', bg: 'linear-gradient(135deg, #1763D6, #2378FF)', color: '#FFFFFF' },
                     { glyph: '✳', bg: 'linear-gradient(135deg, #C7FF4A, #52E6BD)', color: '#102D48' },
                   ].map((avatar) => (
                     <Box
@@ -708,7 +706,7 @@ export const Hero = () => {
                   w={{ base: '320px', md: '420px' }}
                   h={{ base: '320px', md: '420px' }}
                   borderRadius="full"
-                  bg="radial-gradient(circle, rgba(82, 230, 189, 0.32), rgba(35, 120, 255, 0.14) 46%, transparent 70%)"
+                  bg="radial-gradient(circle, rgba(82, 230, 189, 0.24), rgba(23, 99, 214, 0.1) 46%, transparent 70%)"
                   filter="blur(10px)"
                   pointerEvents="none"
                   zIndex={0}
@@ -723,7 +721,7 @@ export const Hero = () => {
                   w={{ base: '140%', md: '116%' }}
                   h={{ base: '210px', md: '250px' }}
                   border="1px solid"
-                  borderColor="rgba(35, 120, 255, 0.28)"
+                  borderColor="rgba(23, 99, 214, 0.2)"
                   borderRadius="full"
                   className="os-orbit-a"
                   pointerEvents="none"
@@ -739,7 +737,7 @@ export const Hero = () => {
                   w={{ base: '130%', md: '106%' }}
                   h={{ base: '320px', md: '400px' }}
                   border="1px solid"
-                  borderColor="rgba(82, 230, 189, 0.45)"
+                  borderColor="rgba(82, 230, 189, 0.35)"
                   borderRadius="full"
                   className="os-orbit-b"
                   pointerEvents="none"
@@ -806,8 +804,8 @@ export const Hero = () => {
                     borderStyle="solid"
                     borderWidth="1px"
                     borderColor="osBorder"
-                    bg="linear-gradient(180deg, #EAF9FF 0%, #EDFFF5 100%)"
-                    boxShadow="0 16px 40px rgba(35, 120, 255, 0.10)"
+                    bg="linear-gradient(180deg, #E4F0FF 0%, #E2F7EF 100%)"
+                    boxShadow="0 16px 40px rgba(23, 99, 214, 0.1)"
                     opacity={sceneStatus === 'ready' ? 1 : 0}
                     transition="opacity 700ms ease"
                     pointerEvents={sceneStatus === 'ready' ? 'auto' : 'none'}
@@ -839,7 +837,7 @@ export const Hero = () => {
                         borderWidth="1px"
                         borderColor={hovered.accent}
                         borderRadius="full"
-                        boxShadow="0 10px 26px rgba(35, 120, 255, 0.18)"
+                        boxShadow="0 10px 24px rgba(23, 99, 214, 0.12)"
                         pointerEvents="none"
                         whiteSpace="nowrap"
                       >
@@ -885,9 +883,11 @@ export const Hero = () => {
                     {profile.location}
                   </ReadoutRow>
 
-                  <ReadoutRow label={t.common.years}>
-                    {metrics.years.value}
-                  </ReadoutRow>
+                  {yearsMetric && (
+                    <ReadoutRow label={t.common.years}>
+                      {yearsMetric.value}
+                    </ReadoutRow>
+                  )}
 
                   <Box py={3} borderBottomWidth="1px" borderColor="osBorder">
                     <Text
@@ -940,7 +940,7 @@ export const Hero = () => {
                     borderWidth="1px"
                     borderColor="osBorder"
                     borderRadius="18px"
-                    boxShadow="0 18px 45px rgba(35, 120, 255, 0.14)"
+                    boxShadow="0 18px 40px rgba(23, 99, 214, 0.1)"
                     className="os-float"
                     pointerEvents="none"
                     zIndex={3}

@@ -1,53 +1,68 @@
 /**
- * HAESSLER WORLD palette — Sky & Mint with restrained Electric Lime.
+ * HAESSLER WORLD palette — Pastel + Light + Technical.
  *
- * The Chakra theme consumes these values to build semantic tokens, and the
- * raw Three.js scene imports the same constants (WebGL cannot read CSS custom
- * properties), so the 3D world and the HTML share one source of truth.
+ * Pastel surfaces dominate; electric blue, deep mint and lime are accents
+ * only. The Chakra theme consumes these values to build semantic tokens, and
+ * the raw Three.js scene imports the same constants (WebGL cannot read CSS
+ * custom properties), so the 3D world and the HTML share one source of truth.
  *
- * Lime is an accent budget only: dots, active states, tiny borders. Never a
- * paragraph colour or a large surface.
+ * The legacy site does not read these tokens; it keeps its own theme values.
  */
 export const palette = {
-  /* Brand */
+  /* Brand and technical accents */
   blue: '#2378FF',
-  /** Darker blue for solid surfaces that carry white text (AA contrast). */
+  /** Blue for small text, solid surfaces and focus rings (AA on light). */
   blueStrong: '#1763D6',
-  blueBright: '#6FA8FF',
+  blueBright: '#8FB8FF',
   mint: '#52E6BD',
-  /** Mint readable as text on light surfaces. */
+  /** Mint readable as small text on light surfaces. */
   mintDeep: '#087A63',
-  mintBright: '#7BF0CE',
+  mintBright: '#7BEBCD',
   lime: '#C7FF4A',
   limeDeep: '#557000',
-  /** Warm human accent, dark enough for small text on white. */
-  coral: '#AE4826',
+  coral: '#A9472A',
   coralBright: '#FFB08A',
 
   /* Light surfaces */
-  canvas: '#F2FBFF',
+  canvas: '#FBF8F6',
   surface: '#FFFFFF',
-  surfaceBlue: '#E5F7FF',
-  surfaceMint: '#EDFFF5',
-  surfaceCoral: '#FFF2EC',
-  border: '#CFE7F4',
+  surfaceLavender: '#EFE8FF',
+  surfacePeach: '#FFE6D9',
+  surfaceMint: '#E2F7EF',
+  surfaceSky: '#E4F0FF',
+  surfaceButter: '#FFF3D6',
+  /** Aliases kept for existing callers. */
+  surfaceBlue: '#E4F0FF',
+  surfaceCoral: '#FFE6D9',
+  border: '#E4DDF0',
   ink: '#102D48',
-  inkSecondary: '#55728A',
+  inkSecondary: '#52616F',
 
-  /* Dark mode surfaces — deep navy, not black */
-  nightBg: '#081725',
-  nightSurface: '#0E2132',
-  nightElevated: '#143149',
-  nightBorder: '#23445D',
-  nightText: '#EAF6FF',
-  nightTextSecondary: '#A9C5D8',
-  nightTextMuted: '#7C9BB2',
+  /* Dark mode surfaces — deep slate, not pure black */
+  nightBg: '#121620',
+  nightSurface: '#1B212D',
+  nightElevated: '#252E3D',
+  nightBorder: '#3A4658',
+  nightText: '#F7F5FF',
+  nightTextSecondary: '#B9C2D0',
+  nightTextMuted: '#A9B4C4',
+  nightAccent: '#8FB8FF',
+  nightMint: '#7BEBCD',
+  nightInverted: '#0C111A',
+  nightAccentTint: '#1C2B45',
+  nightMintTint: '#14302C',
+  nightCoralTint: '#3A2620',
+  nightSkySurface: '#162235',
+  nightMintSurface: '#142A27',
+  nightLavenderSurface: '#241F3A',
+  nightPeachSurface: '#33231C',
+  nightButterSurface: '#332C1C',
 
   /* Three.js scene colours (light workstation) */
-  sceneGround: '#E4F7F0',
-  sceneDesk: '#E5F7FF',
-  sceneDeskEdge: '#C7E2F1',
-  sceneFrame: '#F8FDFF',
-  sceneScreen: '#F2FBFF',
-  sceneScreenHeader: '#E5F7FF',
+  sceneGround: '#F1ECFA',
+  sceneDesk: '#E4F0FF',
+  sceneDeskEdge: '#CBD9EE',
+  sceneFrame: '#FFFFFF',
+  sceneScreen: '#FBF8F6',
+  sceneScreenHeader: '#EFE8FF',
 } as const;

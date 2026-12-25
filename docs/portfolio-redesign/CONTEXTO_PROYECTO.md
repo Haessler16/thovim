@@ -15,11 +15,12 @@ Este documento captura información de conversaciones previas sobre el repo. **T
 
 ## Decisiones visuales aprobadas
 
-- Dirección base Sky & Mint.
-- Lima Electric Lime como acento.
-- Mantener el perro 3D; preparar futura sustitución por un lince.
-- Más energía, azul y verde, tonos pastel, objetos 3D, profundidad, luces suaves y microinteracciones.
-- Evitar un sitio oscuro/opaco/depresivo.
+- Dirección definitiva: **Pastel + Light + Technical** (A — Creative & Playful + B — Modern & Editorial, con detalles técnicos de C).
+- Superficies pastel como base; azul eléctrico, menta intensa y lima solo como acentos técnicos.
+- Mantener el perro 3D (`public/dog.glb`); preparar la futura sustitución por un lince.
+- Mucho espacio en blanco, jerarquía editorial, tipografía expresiva (Manrope) y detalles monoespaciados (JetBrains Mono).
+- Evitar dashboard, plantilla SaaS, interfaz completamente azul, estética infantil y exceso de gradientes.
+- El trabajo Sky & Mint queda respaldado en la etiqueta local `sky-mint-wip-2026-12-25`.
 
 ## Incertidumbres que el agente debe resolver inspeccionando
 

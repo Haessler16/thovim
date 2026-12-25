@@ -21,11 +21,11 @@ import { disposeObjectTree, type SceneContext } from './SceneContainer';
 /** Semantic accent hex per world area (mirrors `lib/theme.ts` tokens). */
 const ACCENT_HEX: Record<WorldAreaId, number> = {
   mobile: 0x2378ff,
-  web3: 0x0f9f83,
+  web3: 0x087a63,
   backend: 0x2378ff,
   architecture: 0x2378ff,
-  ai: 0x0f9f83,
-  human: 0xae4826,
+  ai: 0x087a63,
+  human: 0xa9472a,
   nexxo: 0x2378ff,
 };
 

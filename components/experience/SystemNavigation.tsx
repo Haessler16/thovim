@@ -38,8 +38,8 @@ export const SystemNavigation = () => {
   const shouldReduceMotion = useReducedMotion();
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null);
   const barBg = useColorModeValue(
-    'rgba(242, 251, 255, 0.78)',
-    'rgba(8, 23, 37, 0.82)'
+    'rgba(251, 248, 246, 0.82)',
+    'rgba(18, 22, 32, 0.85)'
   );
 
   /**
@@ -165,9 +165,9 @@ export const SystemNavigation = () => {
                 placeItems="center"
                 boxSize={{ base: '32px', sm: '35px' }}
                 borderRadius="12px"
-                bgGradient="linear(135deg, #1763D6 0%, #2378FF 55%, #52E6BD 100%)"
+                bgGradient="linear(135deg, #1763D6 0%, #1452B8 100%)"
                 transform="rotate(-7deg)"
-                boxShadow="0 8px 22px rgba(35, 120, 255, 0.28)"
+                boxShadow="0 6px 16px rgba(23, 99, 214, 0.22)"
                 color="#FFFFFF"
                 fontFamily="heading"
                 fontWeight="bold"
@@ -224,6 +224,7 @@ export const SystemNavigation = () => {
             gap={{ md: 5, lg: 7 }}
             overflowX="auto"
             flex={1}
+            minW={0}
             display={{ base: 'none', md: 'flex' }}
             px={2}
             sx={{ scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
@@ -237,9 +238,10 @@ export const SystemNavigation = () => {
               size="xs"
               variant="ghost"
               ariaLabel={t.shell.language}
+              tone="world"
             />
 
-            <ThemeToggleButton label={t.shell.toggleTheme} />
+            <ThemeToggleButton label={t.shell.toggleTheme} tone="world" />
 
             <Button
               size="xs"
@@ -269,13 +271,20 @@ export const SystemNavigation = () => {
               as={NextLink}
               href="/classic"
               fontFamily="mono"
-              fontSize="xs"
+              fontSize={{ base: '10px', sm: 'xs' }}
               letterSpacing="0.14em"
               textTransform="uppercase"
               color="osTextMuted"
               whiteSpace="nowrap"
-              display={{ base: 'none', lg: 'inline' }}
+              /* Always visible, including on mobile. */
+              display="inline"
+              flexShrink={0}
               _hover={{ color: 'osAccent' }}
+              _focusVisible={{
+                outline: '3px solid',
+                outlineColor: 'osAccent',
+                outlineOffset: '4px',
+              }}
             >
               {t.shell.classicPortfolio}
             </Link>

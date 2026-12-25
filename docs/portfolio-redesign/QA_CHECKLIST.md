@@ -1,12 +1,15 @@
 # QA checklist — HAESSLER WORLD
 
 ## Visual
-- [ ] Sky & Mint domina el diseño: azul `#2378FF`, menta `#52E6BD`, superficies claras.
-- [ ] Electric Lime `#C7FF4A` solo se usa como acento pequeño.
-- [ ] Se siente vivo, creativo y profesional, no apagado ni infantil.
+- [ ] Pastel + Light + Technical: superficies pastel (`#EFE8FF`, `#FFE6D9`, `#E2F7EF`, `#E4F0FF`, `#FFF3D6`) y fondo `#FBF8F6`.
+- [ ] Azul `#1763D6`, menta intensa y lima `#C7FF4A` solo como acentos técnicos.
+- [ ] Manrope para títulos/texto y JetBrains Mono para etiquetas y datos.
+- [ ] Se siente editorial, creativo y profesional; no es dashboard ni plantilla SaaS.
 - [ ] Jerarquía de hero clara; texto y CTAs no compiten con el perro 3D.
 - [ ] Cards de proyecto visualmente consistentes y con destinos reales.
 - [ ] Light mode y dark mode legibles, sin combinación accidental de tokens.
+- [ ] `/classic` y demás rutas legacy conservan su tema y apariencia originales.
+- [ ] Enlace a `/classic` visible en navegación (también móvil) y footer.
 
 ## Contenido y rutas
 - [ ] Biografía, experiencia, skills, títulos, enlaces y datos siguen siendo los del repo.

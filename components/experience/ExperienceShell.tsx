@@ -7,8 +7,13 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 
 import { BootSequence } from './BootSequence';
 import { SystemNavigation } from './SystemNavigation';
+import {
+  useWorldFontVariables,
+  worldFontClassName,
+} from './WorldFonts';
 import { profile } from '../../lib/experience/content';
 import { useExperienceTranslation } from '../../lib/experience/dictionaries';
+import { fontStacks } from '../../lib/experience/tokens';
 
 /** Marks the boot log as seen for the rest of the browsing session. */
 const BOOT_SESSION_KEY = 'haessler-world-booted';
@@ -33,6 +38,8 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
   const router = useRouter();
   const locale = router.locale ?? 'en';
   const [isBooting, setIsBooting] = useState(false);
+
+  useWorldFontVariables();
 
   useEffect(() => {
     /**
@@ -90,7 +97,14 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
         />
       </Head>
 
-      <Box bg="osBg" color="osText" minH="100vh" overflowX="hidden">
+      <Box
+        className={worldFontClassName}
+        style={{ fontFamily: fontStacks.body }}
+        bg="osBg"
+        color="osText"
+        minH="100vh"
+        overflowX="hidden"
+      >
         <Box
           as="a"
           href="#experience-content"
@@ -145,9 +159,9 @@ export const ExperienceShell = ({ children }: ExperienceShellProps) => {
                   placeItems="center"
                   boxSize="35px"
                   borderRadius="12px"
-                  bgGradient="linear(135deg, #1763D6 0%, #2378FF 55%, #52E6BD 100%)"
+                  bgGradient="linear(135deg, #1763D6 0%, #1452B8 100%)"
                   transform="rotate(-7deg)"
-                  boxShadow="0 8px 22px rgba(35, 120, 255, 0.35)"
+                  boxShadow="0 6px 16px rgba(23, 99, 214, 0.24)"
                   color="#FFFFFF"
                   fontFamily="heading"
                   fontWeight="bold"

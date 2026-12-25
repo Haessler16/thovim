@@ -14,14 +14,14 @@
 
 **Salida de fase:** mapa conciso de arquitectura y plan revisado antes de modificar.
 
-## Fase 1 — Tokens y UI base
+## Fase 1 — Tokens y UI base (Ficha 01, en curso)
 
-- [ ] Integrar tokens Sky & Mint en el tema ya existente.
-- [ ] Asignar azul a acción/identidad y menta a detalles/superficies.
-- [ ] Reservar lima para acentos puntuales.
-- [ ] Actualizar superficies, borders, sombras, focus rings, botones y estados de hover.
+- [x] Integrar tokens Pastel + Light + Technical (`palette.ts`, `tokens.ts`).
+- [x] Separar `legacyTheme` y `worldTheme`; seleccionar por ruta y layout.
+- [ ] Asignar azul a acción/foco, menta y lima solo como acentos, pasteles como superficies.
+- [ ] Actualizar superficies, borders, sombras, focus rings, botones/badges y estados.
 - [ ] Revisar contraste y theme toggle sin retirar funciones actuales.
-- [ ] Mantener fuentes y spacing existentes salvo mejoras justificadas.
+- [ ] Cargar Manrope y JetBrains Mono con `next/font` sin tocar `/classic`.
 
 ## Fase 2 — Hero y mascota
 
